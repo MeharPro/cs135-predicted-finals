@@ -8,7 +8,7 @@ You can take each exam right in your browser: click the bubbles, type your code 
 
 > **Unofficial.** These are student-made practice papers, not real exams. They are not made, checked or endorsed by CS 135 course staff, and they are not based on any leaked material. The questions are original, written from the public course website and lecture topics. Check the course Exams page for the real final's official coverage.
 
-[Discord](https://discord.gg/kN9kRnFtZm) · [GenClass](https://genclass.dev) · [Report a mistake](https://github.com/MeharPro/cs135-predicted-finals/issues)
+[Discord](https://discord.gg/KyKbg6HR76) · [GenClass](https://genclass.dev) · [Report a mistake](https://github.com/MeharPro/cs135-predicted-finals/issues)
 
 ## The exams
 
@@ -43,6 +43,6 @@ All solution files pass their tests in Racket 9.3, between 88 and 147 tests per 
 
 ## Credits and license
 
-Made by [Mehar Khanna](https://github.com/MeharPro) · [GenClass](https://genclass.dev) · [Discord](https://discord.gg/kN9kRnFtZm)
+Made by [Mehar Khanna](https://github.com/MeharPro) · [GenClass](https://genclass.dev) · [Discord](https://discord.gg/KyKbg6HR76)
 
 The original questions, solutions and code here are released under the [MIT License](LICENSE). The short lecture-code excerpts printed in some questions come from the CS 135 course notes. They are not covered by this license, and they remain the property of their authors.
