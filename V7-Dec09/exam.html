@@ -83,7 +83,7 @@
   <div class="instr">
     <b>Instructions</b>
     <ul>
-      <li>Predicted coverage: <b>L01 to L22</b>, plus L23 if it is taught. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L22.</li>
+      <li>Predicted coverage: <b>L01 to L23</b>. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L23.</li>
       <li>All code is to use <b>&ldquo;Intermediate Student with lambda&rdquo;</b>.</li>
       <li>Each question says which design recipe components it needs. Unless a question says otherwise:
         <ul>
@@ -331,13 +331,25 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
 </section>
 
 <section class="page">
-  <div class="mc"><div class="stem"><b class="num">(20)</b> Which statement about randomness agrees with L21?</div>
+  <div class="mc"><div class="stem"><b class="num">(20)</b> L23&rsquo;s <code>turing</code> keeps the tape as two lists, <code>left</code> and <code>right</code>, plus the Digit under the head. It uses these helpers, and this clause for a move to the left:</div>
+<pre>(define (push value tape) (cons value tape))
+(define (pop tape)
+  (cond [(empty? tape) empty] [else (rest tape)]))
+(define (front tape)
+  (cond [(empty? tape) 0] [else (first tape)]))
+
+[(symbol=? 'left (get-direction action))
+ (turing machine (get-state action)
+         (pop left) (front left)
+         (push (get-value action) right)
+         (add1 steps))]</pre>
+    An Action is a <code>(list Sym Digit Direction)</code>, and <code>get-state</code>, <code>get-value</code> and <code>get-direction</code> produce its first, second and third items. In one step, <code>left</code> is <code>(list 1 0)</code>, <code>head</code> is 1, <code>right</code> is <code>empty</code>, and the Action is <code>(list 'C 0 'left)</code>. What are the new <code>left</code>, <code>head</code> and <code>right</code>?
     <ol>
-      <li>Adding a source of true randomness lets a computer compute functions it otherwise could not.</li>
-      <li>A pseudorandom number generator is non-deterministic.</li>
-      <li>Our substitution model can produce truly random numbers if the seed is chosen well.</li>
-      <li>Using <code>random</code> makes testing with <code>check-expect</code> easier.</li>
-      <li>Randomness does not increase what can be computed, but it can make computations faster or simpler.</li>
+      <li><code>(list 1 0)</code>, 1, <code>(list 0)</code></li>
+      <li><code>(list 0)</code>, 1, <code>(list 1)</code></li>
+      <li><code>(list 0)</code>, 0, <code>(list 0)</code></li>
+      <li><code>(list 0 1)</code>, 0, <code>empty</code></li>
+      <li><code>(list 0)</code>, 1, <code>(list 0)</code></li>
     </ol></div>
 
   <div class="mc"><div class="stem"><b class="num">(21)</b> The word &ldquo;algorithm&rdquo; comes from the name of a mathematician who wrote books on algebra and on arithmetic with Indo-Arabic numerals around 800 CE. Who?</div>
@@ -345,13 +357,13 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
       <li>Al-Khwarizmi</li><li>Liu Hui</li><li>Euclid</li><li>Eratosthenes</li><li>Fibonacci</li>
     </ol></div>
 
-  <div class="mc"><div class="stem"><b class="num">(22)</b> Who received the 2018 Turing Award, for breakthroughs that made deep neural networks a critical part of computing?</div>
+  <div class="mc"><div class="stem"><b class="num">(22)</b> Which statement matches how L23 uses the terms &ldquo;Church&ndash;Turing thesis&rdquo; and &ldquo;Turing complete&rdquo;?</div>
     <ol>
-      <li>Alonzo Church, Stephen Kleene and Alan Turing</li>
-      <li>Gerald Sussman, Guy Steele and Hal Abelson</li>
-      <li>John Backus, Grace Hopper and John McCarthy</li>
-      <li>Yoshua Bengio, Geoffrey Hinton and Yann LeCun</li>
-      <li>John von Neumann, Kurt G&ouml;del and David Hilbert</li>
+      <li>The Church&ndash;Turing thesis is a theorem that Church proved in 1936 using Turing machines.</li>
+      <li>A model of computation is Turing complete if it can decide the halting problem.</li>
+      <li>Turing complete means a language has lists, <code>lambda</code> and <code>local</code>, so the L04 subset of Racket is not Turing complete.</li>
+      <li>The thesis is that any reasonable, general model of computation is equivalent to Turing&rsquo;s and Church&rsquo;s models; a model equivalent to a Turing machine is called Turing complete.</li>
+      <li>Turing complete means that a machine halts on every input.</li>
     </ol></div>
 
   <div class="mc"><div class="stem"><b class="num">(23)</b> Consider these three attempts at factorial:</div>

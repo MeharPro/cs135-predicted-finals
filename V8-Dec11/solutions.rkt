@@ -197,6 +197,38 @@
                    (cons? (filter (lambda (r) (= r 4)) rolls)))
               true)
 
+;; MC20: a cond machine on Nat tapes (L23) -> E
+(define (push value tape) (+ (* 2 tape) value))
+(define (pop tape) (quotient tape 2))
+(define (front tape) (remainder tape 2))
+(define (m state left head right steps)
+  (cond
+    [(symbol=? state 'halt) steps]
+    [(and (symbol=? state 'A) (= head 0))
+     (m 'B (push 1 left) (front right) (pop right) (add1 steps))]
+    [(and (symbol=? state 'A) (= head 1))
+     (m 'halt (push 0 left) (front right) (pop right) (add1 steps))]
+    [(and (symbol=? state 'B) (= head 0))
+     (m 'A (pop left) (front left) (push 1 right) (add1 steps))]))
+(define (run machine) (machine 'A 0 0 0 0))
+(check-expect (run m) 3)                                  ; E
+(check-expect (m 'A 0 0 0 0) 3)
+;; B is BB(2) from L23, which takes 6 steps:
+(define (bb2 state left head right steps)
+  (cond
+    [(symbol=? state 'halt) steps]
+    [(and (symbol=? state 'A) (= head 0))
+     (bb2 'B (push 1 left) (front right) (pop right) (add1 steps))]
+    [(and (symbol=? state 'A) (= head 1))
+     (bb2 'B (pop left) (front left) (push 1 right) (add1 steps))]
+    [(and (symbol=? state 'B) (= head 0))
+     (bb2 'A (pop left) (front left) (push 1 right) (add1 steps))]
+    [(and (symbol=? state 'B) (= head 1))
+     (bb2 'halt (push 1 left) (front right) (pop right) (add1 steps))]))
+(check-expect (run bb2) 6)
+
+;; MC21: history (L22). MC22: busy beavers (L23). Conceptual.
+
 ;; MC23: value 32, linear in n  -> E
 (define (pow b n)
   (cond [(zero? n) 1]

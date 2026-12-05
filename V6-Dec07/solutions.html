@@ -41,7 +41,7 @@
 <div class="box"><b>Same blueprint as Version 1.</b> This paper uses the same slots, marks and topic weights as Version 1, with all-new questions, pitched at full exam difficulty. The evidence behind the prediction, the weighting model and the mistakes most worth drilling are in the Version 1 solutions: <a href="../V1-Nov27/solutions.html">V1-Nov27/solutions.html</a> (PDF: <a href="../V1-Nov27/V1-Solutions-Nov27.pdf">V1-Solutions-Nov27.pdf</a>). All code below is tested in <code>solutions.rkt</code> in this folder.</div>
 
 <h2>1. Where the marks are</h2>
-<p class="sub">Same 19 topic rows and model marks as Version 1. Every row is within &plusmn;1.5 marks of the model.</p>
+<p class="sub">Version 1&rsquo;s rows and model marks, plus an L23 row (2.6 of the 7.6 marks V1 gave L21&ndash;L22). All within &plusmn;1.5.</p>
 <table>
 <tr><th>Topic</th><th class="n">Model</th><th class="n">This version</th><th>Where</th></tr>
 <tr><td>Values, functions, <code>cond</code>, stepping (L01&ndash;03)</td><td class="n">6.0</td><td class="n">6</td><td>MC1 (define order), MC2 (<code>quotient</code>/<code>remainder</code>), Q2c (<code>or</code>/<code>and</code>)</td></tr>
@@ -62,8 +62,9 @@
 <tr><td>Stable sorting, <code>sort</code> (L18.1)</td><td class="n">4.5</td><td class="n">4</td><td>MC15 (definition of stable), Q9a (<code>median</code>)</td></tr>
 <tr><td>Abstract list functions (L19)</td><td class="n">10.0</td><td class="n">11</td><td>MC13 (<code>foldr max</code>), MC14, Q5, Q6b, Q9b</td></tr>
 <tr><td>Directed graphs, backtracking (L20)</td><td class="n">7.8</td><td class="n">7</td><td>MC16 (path length), Q6</td></tr>
-<tr><td>Randomness (L21)</td><td class="n">3.6</td><td class="n">4</td><td>MC19, MC20</td></tr>
-<tr><td>History (L22, maybe L23)</td><td class="n">4.0</td><td class="n">4</td><td>MC21 (Backus), MC22 (McCarthy)</td></tr>
+<tr><td>Randomness (L21)</td><td class="n">2.5</td><td class="n">2</td><td>MC19</td></tr>
+<tr><td>History (L22)</td><td class="n">2.5</td><td class="n">2</td><td>MC21 (Backus)</td></tr>
+<tr><td>Turing machines (L23)</td><td class="n">2.6</td><td class="n">4</td><td>MC20 (Nat tape), MC22 (halting problem)</td></tr>
 <tr><th>Post-midterm subtotal</th><th class="n">73</th><th class="n">73</th><th>69.5% of the paper</th></tr>
 </table>
 
@@ -95,9 +96,9 @@
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>17 E</td><td>L14: <code>skip-next</code> keeps the 2nd, 4th, &hellip; elements: <code>(list 2 4 6 8)</code>. <code>keep-next</code> of that keeps its 1st and 3rd: <code>(list 2 6)</code>.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>18 C</td><td>L14: <code>collatz-list</code> conses <code>n</code> before recurring, so the list starts with 6 and ends with 1 (the base case conses 1 onto <code>empty</code>). Termination is unproven in general, but it does terminate for 6.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>19 D</td><td>L21: <code>(random 2)</code> is 0 or 1. A: it is never 2, so A always gives <code>'tails</code>. B: <code>(random 1)</code> is always 0. C gives heads only 1/3 of the time. E calls <code>random</code> twice; when the first call gives 1 and the second gives 0 (probability 1/4), it produces <code>'edge</code>.</td></tr>
-<tr style="break-inside:avoid;page-break-inside:avoid"><td>20 A</td><td>L21: true randomness needs an external, non-deterministic source, such as quantum noise, radioactive decay or hardware random number generators. B, C and D are pseudorandom (deterministic), and our substitution model is deterministic.</td></tr>
+<tr style="break-inside:avoid;page-break-inside:avoid"><td>20 A</td><td>L23: <code>(pop 13)</code> is 6, <code>(push 1 6)</code> is 13, <code>(push 0 13)</code> is 26 and <code>(pop 26)</code> is 13. Popping undoes the last push. C forgets the last <code>pop</code>, and E pushes 1 instead of 0.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>21 E</td><td>L22: Backus designed FORTRAN (1957), invented BNF, and used his 1978 Turing Award lecture to argue for functional programming. A is McCarthy, B von Neumann, C Hopper, D Church.</td></tr>
-<tr style="break-inside:avoid;page-break-inside:avoid"><td>22 B</td><td>L22: McCarthy&rsquo;s primitives were <code>atom</code>, <code>eq</code>, <code>car</code> (first), <code>cdr</code> (rest) and <code>cons</code>. His special forms were <code>quote</code>, <code>lambda</code>, <code>cond</code> and <code>label</code>.</td></tr>
+<tr style="break-inside:avoid;page-break-inside:avoid"><td>22 B</td><td>L23: assume a halting decider exists, build a machine that runs forever when its input halts on its own description and halts otherwise, then feed it its own description. It halts if and only if it doesn&rsquo;t, so the decider can&rsquo;t exist. E: L23 says the proof can also be written in the lambda calculus. C: no machine decides halting, the universal one included.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>23 A</td><td>L10: <code>n</code> controls the recursion and counts down to 0, so the result has <code>n</code> = 4 values starting at <code>from</code> = 3. There is one recursive application per value, so it is linear. The growing accumulator adds no extra work (D).</td></tr>
 </table>
 
@@ -265,7 +266,7 @@
 <li>Producing a symbol instead of a function caps (b) at 1/4.</li>
 </ul>
 
-<div class="box">All solution code and every computable MC answer is in <code>solutions.rkt</code> (147 tests, all passing in Racket 9.3, Intermediate Student with lambda). Type your own answers into DrRacket and compare.</div>
+<div class="box">All solution code and every computable MC answer is in <code>solutions.rkt</code> (151 tests, all passing in Racket 9.3, Intermediate Student with lambda). Type your own answers into DrRacket and compare.</div>
 
 <div class="warn"><b>What this version stresses</b>
 <ul>

@@ -36,12 +36,12 @@
 <body>
 
 <h1>CS 135 F26 Predicted Final, Version 7: solutions</h1>
-<p class="sub">Version 7 of 9 &middot; write on Wed Dec 9 &middot; answer key and marking scheme. Do not read this before you write the exam.</p>
+<p class="sub">Version 7 of 9 &middot; write on Wed Dec 9 &middot; answer key and marking scheme. Don&rsquo;t read it before you write the exam.</p>
 
 <div class="box"><b>Same blueprint as Version 1.</b> This paper uses the same slots, marks and topic weights as Version 1, with all-new questions, pitched at full exam difficulty. The evidence behind the prediction, the weighting model and the mistakes most worth drilling are in the Version 1 solutions: <a href="../V1-Nov27/solutions.html">V1-Nov27/solutions.html</a> (PDF: <a href="../V1-Nov27/V1-Solutions-Nov27.pdf">V1-Solutions-Nov27.pdf</a>). All code below is tested in <code>solutions.rkt</code> in this folder.</div>
 
 <h2>1. Where the marks are</h2>
-<p class="sub">Same 19 topic rows and model marks as Version 1. Every row is within &plusmn;1.5 marks of the model.</p>
+<p class="sub">Version 1&rsquo;s rows and model marks, plus an L23 row (2.6 of the 7.6 marks V1 gave L21&ndash;L22). All within &plusmn;1.5.</p>
 <table>
 <tr><th>Topic</th><th class="n">Model</th><th class="n">This version</th><th>Where</th></tr>
 <tr><td>Values, functions, <code>cond</code>, stepping (L01&ndash;03)</td><td class="n">6.0</td><td class="n">6</td><td>MC1 (valid <code>and</code>/<code>or</code> step), MC2 (subtypes), Q2c (<code>not</code>/<code>or</code>)</td></tr>
@@ -62,8 +62,9 @@
 <tr><td>Stable sorting, <code>sort</code> (L18.1)</td><td class="n">4.5</td><td class="n">4</td><td>MC15 (strict comparator and stability), Q9a</td></tr>
 <tr><td>Abstract list functions (L19)</td><td class="n">10.0</td><td class="n">10</td><td>MC13 (<code>foldr</code> = <code>length</code>), MC14, Q2b, Q5, Q6b</td></tr>
 <tr><td>Directed graphs, backtracking (L20)</td><td class="n">7.8</td><td class="n">7</td><td>MC16 (2<sup>d</sup> paths), Q6</td></tr>
-<tr><td>Randomness (L21)</td><td class="n">3.6</td><td class="n">4</td><td>MC19 (<code>simulate</code>), MC20</td></tr>
-<tr><td>History (L22, maybe L23)</td><td class="n">4.0</td><td class="n">4</td><td>MC21 (Al-Khwarizmi), MC22 (2018 Turing Award)</td></tr>
+<tr><td>Randomness (L21)</td><td class="n">2.5</td><td class="n">2</td><td>MC19 (<code>simulate</code>)</td></tr>
+<tr><td>History (L22)</td><td class="n">2.5</td><td class="n">2</td><td>MC21 (Al-Khwarizmi)</td></tr>
+<tr><td>Turing machines (L23)</td><td class="n">2.6</td><td class="n">4</td><td>MC20 (a left move), MC22 (Church&ndash;Turing)</td></tr>
 <tr><th>Post-midterm subtotal</th><th class="n">73</th><th class="n">72</th><th>68.6% of the paper</th></tr>
 </table>
 
@@ -95,9 +96,9 @@
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>17 D</td><td>L14: 2 &le; 2, so 2 is kept and its multiples are removed, leaving <code>(3 5 7 9 11)</code>. Now 3 &gt; 2, so the rest is returned unchanged, including 9. With L14&rsquo;s limit <code>(sqrt 12)</code> &asymp; 3.46, the multiples of 3 would be removed too, giving A.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>18 C</td><td>L14: if <code>n &lt; m</code>, the first application just swaps them; after that, <code>(remainder n m)</code> is less than <code>m</code>, so the second argument strictly decreases and is bounded below by 0. A and B fail on that first swap. D: <code>euclid</code> does not follow the Rules (no <code>sub1</code>). E: Euclid&rsquo;s algorithm is known to terminate; Collatz is the open problem.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>19 B</td><td>L21: for each of the 1000 list elements, the <code>foldr</code> adds 1 when a random walk of up to 20 moves returned to the origin. The result is a count; dividing by 1000 would give the probability estimate. E: the result changes from run to run.</td></tr>
-<tr style="break-inside:avoid;page-break-inside:avoid"><td>20 E</td><td>L21: randomness doesn&rsquo;t increase computational power, but it can improve efficiency. A is exactly what L21 rejects. B: a PRNG is deterministic. C: our model is deterministic. D: <code>random</code> makes testing harder.</td></tr>
+<tr style="break-inside:avoid;page-break-inside:avoid"><td>20 E</td><td>L23: moving left, the written value 0 goes onto <code>right</code>, giving <code>(list 0)</code>; the new head is <code>(front left)</code>, which is 1; and <code>left</code> becomes <code>(pop left)</code>, which is <code>(list 0)</code>. B pushes the old head instead of the written value, C uses the written value as the new head, and A forgets to pop.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>21 A</td><td>L22: Al-Khwarizmi wrote on algebra and arithmetic with Indo-Arabic numerals around 800 CE. Liu Hui approximated &pi;.</td></tr>
-<tr style="break-inside:avoid;page-break-inside:avoid"><td>22 D</td><td>L22: Bengio, Hinton and LeCun, for deep neural networks.</td></tr>
+<tr style="break-inside:avoid;page-break-inside:avoid"><td>22 D</td><td>L23: the thesis (an idea, not a theorem) says any reasonable, general model of computation is equivalent to Turing&rsquo;s and Church&rsquo;s, and a model equivalent to a Turing machine is Turing complete. C: L23 shows the L04 subset <i>is</i> Turing complete. B: nothing decides the halting problem.</td></tr>
 <tr style="break-inside:avoid;page-break-inside:avoid"><td>23 A</td><td>L04: 0! = 1, so the base case is <code>(zero? n)</code> &rArr; 1. In <code>fa</code> every product ends in &times; 0. <code>(fc 0)</code> recurs on &minus;1, &minus;2, &hellip; and never reaches its base case. <code>fb</code> makes one recursive application per value of <code>n</code>: linear. Large values do not mean many steps (D).</td></tr>
 </table>
 
@@ -258,7 +259,7 @@
 <li>(b): 1 for producing a function in every case; 1 for <code>n</code> = 0 giving the identity <code>(lambda (x) x)</code>; 2 for applying <code>f</code> once more than the function for <code>n</code>&minus;1 does (or folding over a list of length <code>n</code>). A function that consumes three arguments, like <code>(iterate f n x)</code>, caps (b) at 1/4.</li>
 </ul></div>
 
-<div class="box">All solution code and every computable MC answer is in <code>solutions.rkt</code> (127 tests, all passing in Racket 9.3, Intermediate Student with lambda). Type your own answers into DrRacket and compare.</div>
+<div class="box">All solution code and every computable MC answer is in <code>solutions.rkt</code> (129 tests, all passing in Racket 9.3, Intermediate Student with lambda). Type your own answers into DrRacket and compare.</div>
 
 <div class="warn"><b>What this version stresses</b>
 <ul>

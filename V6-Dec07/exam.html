@@ -27,6 +27,7 @@
   .mc { margin: 0 0 9px 6px; break-inside: avoid; page-break-inside: avoid; }
   .mc ol { list-style: upper-alpha; margin: 4px 0 0 0; padding-left: 26px; }
   .mc ol li { margin: 1px 0; }
+  .mc ol.cols5 { columns: 5; column-gap: 8px; list-style-position: inside; padding-left: 8px; }
   .mc .stem b.num { margin-right: 4px; }
   .part { margin: 10px 0 0 18px; break-inside: avoid; page-break-inside: avoid; }
   .space { border: 1px dashed var(--box); border-radius: 3px; margin: 6px 0 0 18px; }
@@ -83,7 +84,7 @@
   <div class="instr">
     <b>Instructions</b>
     <ul>
-      <li>Predicted coverage: <b>L01 to L22</b>, plus L23 if it is taught. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L22.</li>
+      <li>Predicted coverage: <b>L01 to L23</b>. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L23.</li>
       <li>All code is to use <b>&ldquo;Intermediate Student with lambda&rdquo;</b>.</li>
       <li>Each question says which design recipe components it needs. Unless a question says otherwise:
         <ul>
@@ -333,13 +334,16 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
       <li><code>(cond [(= (random 2) 0) 'heads] [(= (random 2) 1) 'tails] [else 'edge])</code></li>
     </ol></div>
 
-  <div class="mc"><div class="stem"><b class="num">(20)</b> According to L21, which of these can give a computer access to <i>true</i> randomness?</div>
-    <ol>
-      <li>A hardware source such as quantum noise or radioactive decay</li>
-      <li>The middle-square method with a carefully chosen seed</li>
-      <li>A linear congruential generator</li>
-      <li>Racket&rsquo;s built-in <code>random</code></li>
-      <li>Applying the substitution rules very carefully</li>
+  <div class="mc"><div class="stem"><b class="num">(20)</b> L23 stores each half of a Turing machine&rsquo;s tape as a Nat, using these helpers:</div>
+<pre>;; push: Digit Nat -&gt; Nat
+(define (push value tape) (+ (* 2 tape) value))
+;; pop: Nat -&gt; Nat
+(define (pop tape) (quotient tape 2))
+;; front: Nat -&gt; Digit
+(define (front tape) (remainder tape 2))</pre>
+    What is the value of <code>(pop (push 0 (push 1 (pop 13))))</code>?
+    <ol class="cols5">
+      <li>13</li><li>6</li><li>26</li><li>12</li><li>27</li>
     </ol></div>
 
   <div class="mc"><div class="stem"><b class="num">(21)</b> Which contribution belongs to John Backus?</div>
@@ -351,13 +355,13 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
       <li>FORTRAN (1957), the BNF notation, and a 1978 Turing Award lecture that argued for functional programming</li>
     </ol></div>
 
-  <div class="mc"><div class="stem"><b class="num">(22)</b> John McCarthy&rsquo;s 1960 paper on Lisp defined five primitive functions. Which list names them?</div>
+  <div class="mc"><div class="stem"><b class="num">(22)</b> Which option describes Turing&rsquo;s proof, as sketched in L23, that the halting problem is undecidable?</div>
     <ol>
-      <li><code>first rest cons list append</code></li>
-      <li><code>atom eq car cdr cons</code></li>
-      <li><code>map filter foldr foldl build-list</code></li>
-      <li><code>lambda local cond define quote</code></li>
-      <li><code>car cdr cons append reverse</code></li>
+      <li>He ran every machine on every input and found some that never stopped, so no procedure can predict halting.</li>
+      <li>He assumed a machine that decides halting exists, used it to build a second machine that runs forever exactly when its input is a machine that halts on its own description, and fed the second machine its own description: it halts if and only if it doesn&rsquo;t halt.</li>
+      <li>He showed that the universal Turing machine can decide halting for every machine except itself.</li>
+      <li>He showed that a machine&rsquo;s tape is unbounded, so its output can never be read.</li>
+      <li>He proved it with the lambda calculus, because Turing machines cannot express the argument.</li>
     </ol></div>
 
   <div class="mc"><div class="stem"><b class="num">(23)</b> Recall <code>count-up-from</code> from L10, where the accumulator <code>from</code> counts up:</div>

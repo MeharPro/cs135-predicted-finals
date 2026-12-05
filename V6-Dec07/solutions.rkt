@@ -219,7 +219,16 @@
                       (build-list 300 flip-d))
               empty)                                      ; D: only heads/tails
 
-;; MC20-22: history and randomness facts (L21, L22), conceptual.
+;; MC20: Nat tape helpers (L23). Popping undoes the last push -> A
+(define (push value tape) (+ (* 2 tape) value))
+(define (pop tape) (quotient tape 2))
+(define (front tape) (remainder tape 2))
+(check-expect (pop (push 0 (push 1 (pop 13)))) 13)        ; A
+(check-expect (push 0 (push 1 (pop 13))) 26)              ; C forgets the last pop
+(check-expect (pop (push 1 (push 1 (pop 13)))) 13)        ; any pushed digit is popped off again
+(check-expect (front 26) 0)
+
+;; MC21: history (L22). MC22: the halting problem (L23). Conceptual.
 
 ;; MC23: count-up-from (L10)
 (define (count-up-from from n)

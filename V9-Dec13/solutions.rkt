@@ -172,6 +172,20 @@
 (check-expect (sqr 1234) 1522756)
 (check-expect (middle-square-4 1234) 5227)
 
+;; MC20: the Nat that stores the list tape (list 1 0 1 1) (L23) -> D
+(define (push value tape) (+ (* 2 tape) value))
+(define (pop tape) (quotient tape 2))
+(define (front tape) (remainder tape 2))
+;; the first n Digits that front and pop read off a Nat tape
+(define (read-tape t n)
+  (cond [(zero? n) empty]
+        [else (cons (front t) (read-tape (pop t) (sub1 n)))]))
+(check-expect (read-tape 13 6) (list 1 0 1 1 0 0))        ; D
+(check-expect (read-tape 11 4) (list 1 1 0 1))            ; A reads the digits the other way
+(check-expect (foldr push 0 (list 1 0 1 1)) 13)           ; building it with push gives 13
+
+;; MC21: the L04 subset is Turing complete (L23). MC22: alpha/beta (L22). Conceptual.
+
 ;; MC23: 19, applied 4 times  -> D
 (define (digit-sum n)
   (cond [(< n 10) n]

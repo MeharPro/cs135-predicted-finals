@@ -27,6 +27,7 @@
   .mc { margin: 0 0 9px 6px; break-inside: avoid; page-break-inside: avoid; }
   .mc ol { list-style: upper-alpha; margin: 4px 0 0 0; padding-left: 26px; }
   .mc ol li { margin: 1px 0; }
+  .mc ol.cols5 { columns: 5; column-gap: 8px; list-style-position: inside; padding-left: 8px; }
   .mc .stem b.num { margin-right: 4px; }
   .part { margin: 10px 0 0 18px; break-inside: avoid; page-break-inside: avoid; }
   .space { border: 1px dashed var(--box); border-radius: 3px; margin: 6px 0 0 18px; }
@@ -84,7 +85,7 @@
   <div class="instr">
     <b>Instructions</b>
     <ul>
-      <li>Predicted coverage: <b>L01 to L22</b>, plus L23 if it is taught. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L22.</li>
+      <li>Predicted coverage: <b>L01 to L23</b>. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L23.</li>
       <li>All code is to use <b>&ldquo;Intermediate Student with lambda&rdquo;</b>.</li>
       <li>Each question says which design recipe components it needs. Unless a question says otherwise:
         <ul>
@@ -334,13 +335,22 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
       <li>0, 1, 2</li>
     </ol></div>
 
-  <div class="mc"><div class="stem"><b class="num">(20)</b> A linear congruential generator produces each pseudorandom number <i>R</i><sub><i>i</i>+1</sub> from the previous one, <i>R<sub>i</sub></i>, using fixed constants <i>a</i>, <i>c</i> and <i>m</i>. Which formula has the shape shown in lecture?</div>
-    <ol>
-      <li><i>R</i><sub><i>i</i>+1</sub> = the middle digits of <i>R<sub>i</sub></i><sup>2</sup></li>
-      <li><i>R</i><sub><i>i</i>+1</sub> = (<i>a</i> &middot; <i>R<sub>i</sub></i>)<sup>2</sup> &minus; <i>c</i></li>
-      <li><i>R</i><sub><i>i</i>+1</sub> = <i>R<sub>i</sub></i> + <code>(random m)</code></li>
-      <li><i>R</i><sub><i>i</i>+1</sub> = (<i>R<sub>i</sub></i> + <i>R</i><sub><i>i</i>&minus;1</sub>) mod <i>m</i></li>
-      <li><i>R</i><sub><i>i</i>+1</sub> = (<i>a</i> &middot; <i>R<sub>i</sub></i> + <i>c</i>) mod <i>m</i></li>
+  <div class="mc"><div class="stem"><b class="num">(20)</b> Consider this Turing machine, written as in L23 with each half of the tape stored as a Nat:</div>
+<pre>(define (push value tape) (+ (* 2 tape) value))
+(define (pop tape) (quotient tape 2))
+(define (front tape) (remainder tape 2))
+(define (m state left head right steps)
+  (cond
+    [(symbol=? state 'halt) steps]
+    [(and (symbol=? state 'A) (= head 0))
+     (m 'B (push 1 left) (front right) (pop right) (add1 steps))]
+    [(and (symbol=? state 'A) (= head 1))
+     (m 'halt (push 0 left) (front right) (pop right) (add1 steps))]
+    [(and (symbol=? state 'B) (= head 0))
+     (m 'A (pop left) (front left) (push 1 right) (add1 steps))]))</pre>
+    L23 starts a machine with <code>(m 'A 0 0 0 0)</code>. What does that produce?
+    <ol class="cols5">
+      <li>2</li><li>6</li><li>4</li><li>An error</li><li>3</li>
     </ol></div>
 
   <div class="mc"><div class="stem"><b class="num">(21)</b> Which contribution belongs to Grace Hopper?</div>
@@ -352,13 +362,13 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
       <li>She explained Babbage&rsquo;s Analytical Engine and is often called the first programmer.</li>
     </ol></div>
 
-  <div class="mc"><div class="stem"><b class="num">(22)</b> The history lecture mentions the mathematician Liu Hui. What is he known for?</div>
+  <div class="mc"><div class="stem"><b class="num">(22)</b> Which statement about busy beavers agrees with L23?</div>
     <ol>
-      <li>The word &ldquo;algorithm&rdquo; comes from his name.</li>
-      <li>He described the oldest known algorithm for the greatest common divisor.</li>
-      <li>He described a sieve that finds all primes up to a limit.</li>
-      <li>He approximated &pi; as 3927/1250 (= 3.1416) using polygons inscribed in circles.</li>
-      <li>He computed when Halley&rsquo;s comet would come closest to the sun.</li>
+      <li>BB(<i>n</i>) can be found by running every <i>n</i>-state machine until all of them have halted.</li>
+      <li>The BB(5) champion was first found in 2024, by running every 5-state machine on a supercomputer.</li>
+      <li>A busy beaver is the <i>n</i>-state machine that runs for the most steps without ever halting.</li>
+      <li>The BB(5) champion was found in 1989, but proving that no other 5-state machine beats it took until 2024.</li>
+      <li>BB(6) is known exactly: it is 10&uarr;&uarr;15 steps.</li>
     </ol></div>
 
   <div class="mc"><div class="stem"><b class="num">(23)</b> Consider this function on a number <code>b</code> and a natural number <code>n</code>:</div>

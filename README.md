@@ -33,7 +33,7 @@ Every version has the same blueprint: 105 marks in 150 minutes. Q1 is 23 multipl
 3. Open `solutions.rkt` in DrRacket (Intermediate Student with lambda) to run every answer and its tests, and to check your own code against them.
 4. The landing page has a score tracker. Your answers and scores stay in your own browser; nothing is uploaded.
 
-All solution files pass their tests in Racket 9.3, between 88 and 147 tests per version.
+All solution files pass their tests in Racket 9.3, between 88 and 151 tests per version.
 
 ## Academic integrity
 

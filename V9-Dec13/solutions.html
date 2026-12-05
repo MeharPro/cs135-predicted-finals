@@ -42,7 +42,7 @@
 <div class="box"><b>Same blueprint as Version 1.</b> This paper uses the same slots, marks and topic weights as Version 1, with all-new questions at full exam difficulty. The evidence behind the prediction, the weighting model and the mistakes most worth drilling are in the Version 1 solutions: <a href="../V1-Nov27/solutions.html">V1-Nov27/solutions.html</a> (PDF: <a href="../V1-Nov27/V1-Solutions-Nov27.pdf">V1-Solutions-Nov27.pdf</a>). All code below is tested in <code>solutions.rkt</code> in this folder.</div>
 
 <h2>1. Where the marks are</h2>
-<p class="sub">Same 19 topic rows and model marks as Version 1. Every row is within &plusmn;1.5 marks of the model.</p>
+<p class="sub">Version 1&rsquo;s rows and model marks, plus an L23 row (2.6 of the 7.6 marks V1 gave L21&ndash;L22). All within &plusmn;1.5.</p>
 <table>
 <tr><th>Topic</th><th class="n">Model</th><th class="n">This version</th><th>Where</th></tr>
 <tr><td>Values, functions, <code>cond</code>, stepping (L01&ndash;03)</td><td class="n">6.0</td><td class="n">6</td><td>MC1 (constant definitions), MC2 (<code>#i</code>), Q2c (an error inside <code>cond</code>)</td></tr>
@@ -63,8 +63,9 @@
 <tr><td>Stable sorting, <code>sort</code> (L18.1)</td><td class="n">4.5</td><td class="n">4</td><td>MC15, Q9a</td></tr>
 <tr><td>Abstract list functions (L19)</td><td class="n">10.0</td><td class="n">11</td><td>MC13, MC14, Q2b, Q5</td></tr>
 <tr><td>Directed graphs, backtracking (L20)</td><td class="n">7.8</td><td class="n">7</td><td>MC16 (cycles), Q6</td></tr>
-<tr><td>Randomness (L21)</td><td class="n">3.6</td><td class="n">4</td><td>MC19 (middle-square), MC20 (seeding)</td></tr>
-<tr><td>History (L22, maybe L23)</td><td class="n">4.0</td><td class="n">4</td><td>MC21 (Turing), MC22 (&alpha;/&beta;)</td></tr>
+<tr><td>Randomness (L21)</td><td class="n">2.5</td><td class="n">2</td><td>MC19 (middle-square)</td></tr>
+<tr><td>History (L22)</td><td class="n">2.5</td><td class="n">2</td><td>MC22 (&alpha;/&beta;)</td></tr>
+<tr><td>Turing machines (L23)</td><td class="n">2.6</td><td class="n">4</td><td>MC20 (Nat tape), MC21 (L04 is Turing complete)</td></tr>
 <tr><th>Post-midterm subtotal</th><th class="n">73</th><th class="n">72</th><th>68.6% of the paper</th></tr>
 </table>
 
@@ -95,8 +96,8 @@
 <tr style="break-inside:avoid"><td>17 C</td><td>The argument is evaluated first: <code>(sum-to 3)</code> = 6, then <code>(sum-to 6)</code> = 21 (L04).</td></tr>
 <tr style="break-inside:avoid"><td>18 A</td><td>Without <code>[(empty? lst2) lst1]</code>, the next question evaluates <code>(first lst2)</code> on <code>empty</code>, which is an error. L09: &ldquo;If more than one argument changes we need to explicitly check all base cases&rdquo;. B fails on <code>(merge (list 1) empty)</code>. D: the clause is used whenever <code>lst2</code> runs out first. E: two empty lists are already handled by the first clause.</td></tr>
 <tr style="break-inside:avoid"><td>19 B</td><td>L21: pad 1522756 to eight digits, 01522756, and take the middle four: 5227. The formula agrees: <code>(remainder 1522756 1000000)</code> = 522756, and <code>(quotient 522756 100)</code> = 5227. A is what you get if you forget the padding.</td></tr>
-<tr style="break-inside:avoid"><td>20 D</td><td>L21: &ldquo;there is also no way to seed the random number generator in Intermediate Student with Lambda&rdquo;, which &ldquo;makes testing harder, because we can&rsquo;t repeat a sequence of random numbers&rdquo;.</td></tr>
-<tr style="break-inside:avoid"><td>21 C</td><td>L22: Turing&rsquo;s machine model gave a simpler proof of the 1936 &ldquo;no&rdquo; to decidability, a few months after Church; the Turing test is from 1950. A is Church, B is G&ouml;del, D is von Neumann, E is Backus.</td></tr>
+<tr style="break-inside:avoid"><td>20 D</td><td>L23: <code>front</code> reads the last binary digit. <code>(front 13)</code> is 1, then 6 gives 0, 3 gives 1, 1 gives 1, and 0 gives only 0s. So <code>(list d0 d1 d2 d3)</code> is d0 + 2d1 + 4d2 + 8d3 = 1 + 0 + 4 + 8. A (11) gives 1, 1, 0, 1: the list read as a binary number from left to right.</td></tr>
+<tr style="break-inside:avoid"><td>21 C</td><td>L23: the tape halves become Nats (<code>(+ (* 2 tape) value)</code>, <code>quotient</code> and <code>remainder</code>) and the table becomes a <code>cond</code>, so the L04 subset is Turing complete. A is the opposite of the point. B: randomness doesn&rsquo;t add computing power (L21). D and E: the halting problem is undecidable.</td></tr>
 <tr style="break-inside:avoid"><td>22 B</td><td>L16, L17, L22: &alpha;-conversion is renaming (the fresh names that <code>local</code> introduces), and &beta;-reduction substitutes arguments for parameters in a lambda&rsquo;s body. Together they are the two operations of the lambda calculus.</td></tr>
 <tr style="break-inside:avoid"><td>23 D</td><td>4096 &rarr; 409 &rarr; 40 &rarr; 4 is four applications, one per digit, and 6 + 9 + 0 + 4 = 19. The work grows with the number of digits, not with <i>n</i> itself (A), and B is off by one. C swaps <code>quotient</code> and <code>remainder</code>. E: the argument <code>(quotient n 10)</code> is smaller, so the function terminates even without <code>sub1</code> (L14).</td></tr>
 </table>
@@ -251,7 +252,7 @@
 <li><b>ALFs are one step but linear.</b> <code>foldr</code> is a single step when stepping (Q2b), yet <code>filter</code> in every application is quadratic (MC4). <code>and</code> must be wrapped in a lambda before it can be passed to <code>foldr</code> (Q5a).</li>
 </ul></div>
 
-<div class="box">All solution code and every computable MC answer is in <code>solutions.rkt</code> (119 tests, all passing in Racket 9.3, Intermediate Student with lambda). Type your own answers into DrRacket and compare.</div>
+<div class="box">All solution code and every computable MC answer is in <code>solutions.rkt</code> (122 tests, all passing in Racket 9.3, Intermediate Student with lambda). Type your own answers into DrRacket and compare.</div>
 
 <!-- PUBLIC-NAV START -->
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b3a8c'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23fff'%3E%CE%BB%3C/text%3E%3C/svg%3E">

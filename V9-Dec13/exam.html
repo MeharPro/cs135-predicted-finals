@@ -27,6 +27,7 @@
   .mc { margin: 0 0 9px 6px; break-inside: avoid; page-break-inside: avoid; }
   .mc ol { list-style: upper-alpha; margin: 4px 0 0 0; padding-left: 26px; }
   .mc ol li { margin: 1px 0; }
+  .mc ol.cols5 { columns: 5; column-gap: 8px; list-style-position: inside; padding-left: 8px; }
   .mc .stem b.num { margin-right: 4px; }
   .part { margin: 10px 0 0 18px; break-inside: avoid; page-break-inside: avoid; }
   .space { border: 1px dashed var(--box); border-radius: 3px; margin: 6px 0 0 18px; }
@@ -84,7 +85,7 @@
   <div class="instr">
     <b>Instructions</b>
     <ul>
-      <li>Predicted coverage: <b>L01 to L22</b>, plus L23 if it is taught. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L22.</li>
+      <li>Predicted coverage: <b>L01 to L23</b>. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L23.</li>
       <li>All code is to use <b>&ldquo;Intermediate Student with lambda&rdquo;</b>.</li>
       <li>Each question says which design recipe components it needs. Unless a question says otherwise:
         <ul>
@@ -343,22 +344,25 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
 </section>
 
 <section class="page">
-  <div class="mc"><div class="stem"><b class="num">(20)</b> Why is it hard to test a function that uses <code>random</code> with <code>check-expect</code> in Intermediate Student with lambda?</div>
-    <ol>
-      <li><code>random</code> is not a function, so it cannot appear inside a <code>check-expect</code>.</li>
-      <li><code>random</code> always produces the same value, so testing it is pointless.</li>
-      <li><code>check-expect</code> cannot compare natural numbers produced by <code>random</code>.</li>
-      <li>There is no way to seed <code>random</code>, so a test cannot reproduce a sequence of results.</li>
-      <li><code>random</code> produces inexact numbers, so <code>check-within</code> must be used.</li>
+  <div class="mc"><div class="stem"><b class="num">(20)</b> L23 first stores each half of the tape as a list of Digits, with the cell nearest the head first. It then stores it as a Nat instead:</div>
+<pre>;; push: Digit Nat -&gt; Nat
+(define (push value tape) (+ (* 2 tape) value))
+;; pop: Nat -&gt; Nat
+(define (pop tape) (quotient tape 2))
+;; front: Nat -&gt; Digit
+(define (front tape) (remainder tape 2))</pre>
+    Which Nat stores the same tape as <code>(list 1 0 1 1)</code>, so that <code>front</code> and <code>pop</code> give the Digits 1, 0, 1, 1 in that order, and then only 0s?
+    <ol class="cols5">
+      <li>11</li><li>4</li><li>26</li><li>13</li><li>3</li>
     </ol></div>
 
-  <div class="mc"><div class="stem"><b class="num">(21)</b> Which statement about Alan Turing is correct?</div>
+  <div class="mc"><div class="stem"><b class="num">(21)</b> In L04 we claimed that anything a computer can compute, we can compute with arbitrarily large numbers, conditional expressions and recursion. How does L23 back up this claim?</div>
     <ol>
-      <li>He created the lambda calculus together with his student Stephen Kleene.</li>
-      <li>He proved in 1931 that any consistent system strong enough to describe arithmetic is incomplete.</li>
-      <li>He defined the model now called the Turing machine, used it in 1936 to show that mathematics is not decidable, and in 1950 proposed a test of machine intelligence.</li>
-      <li>He wrote the <i>First Draft of a Report on the EDVAC</i>, describing the stored-program architecture.</li>
-      <li>He designed FORTRAN and received the 1978 Turing Award.</li>
+      <li>It adds lists to the L04 tools, because a Turing machine&rsquo;s tape cannot be stored without them.</li>
+      <li>It shows that adding <code>random</code> lets the L04 tools compute functions they could not compute before.</li>
+      <li>It stores each half of the tape as a Nat, with <code>push</code>, <code>pop</code> and <code>front</code> written using <code>*</code>, <code>+</code>, <code>quotient</code> and <code>remainder</code>, and writes the transition table as a <code>cond</code>, so a Turing machine needs only the L04 tools.</li>
+      <li>It shows that the halting problem can be decided for programs written with only the L04 tools.</li>
+      <li>It proves that every program written with only the L04 tools halts.</li>
     </ol></div>
 
   <div class="mc"><div class="stem"><b class="num">(22)</b> The lambda calculus has two operations, &alpha;-conversion and &beta;-reduction. Which option matches each one to what it does in our substitution model?</div>

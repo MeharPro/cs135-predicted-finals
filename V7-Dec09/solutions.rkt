@@ -205,7 +205,38 @@
 (check-expect (simulate 25 0) 0)
 (check-expect (random-moves 0 (list 0 0)) false)
 
-;; MC20-22: conceptual (L21, L22).
+;; MC20: one move to the left on a list tape (L23) -> E
+(define (push value tape) (cons value tape))
+(define (pop tape)
+  (cond [(empty? tape) empty] [else (rest tape)]))
+(define (front tape)
+  (cond [(empty? tape) 0] [else (first tape)]))
+(define mc20-action (list 'C 0 'left))
+(check-expect (list (pop (list 1 0)) (front (list 1 0)) (push (second mc20-action) empty))
+              (list (list 0) 1 (list 0)))                 ; E
+;; The whole L23 simulator, to check the clause in context: BB(2) halts after 6 steps.
+(define machine2
+  (list (list (list 'A 0) (list 'B 1 'right))
+        (list (list 'A 1) (list 'B 1 'left))
+        (list (list 'B 0) (list 'A 1 'left))
+        (list (list 'B 1) (list 'halt 1 'right))))
+(define (match? entry state value)
+  (and (symbol=? state (first (first entry))) (= value (second (first entry)))))
+(define (transition machine state value)
+  (cond [(match? (first machine) state value) (second (first machine))]
+        [else (transition (rest machine) state value)]))
+(define (turing machine state left head right steps)
+  (cond [(symbol=? 'halt state) steps]
+        [else (local [(define action (transition machine state head))]
+                (cond [(symbol=? 'right (third action))
+                       (turing machine (first action) (push (second action) left)
+                               (front right) (pop right) (add1 steps))]
+                      [(symbol=? 'left (third action))
+                       (turing machine (first action) (pop left) (front left)
+                               (push (second action) right) (add1 steps))]))]))
+(check-expect (turing machine2 'A empty 0 empty 0) 6)
+
+;; MC21: history (L22). MC22: Church-Turing thesis (L23). Conceptual.
 
 ;; MC23: base value matters -> A
 (define (fa n) (cond [(zero? n) 0] [else (* n (fa (sub1 n)))]))
