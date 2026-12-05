@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Predicted Final V6</title>
 <style>
   @page { size: letter; margin: 0.7in 0.75in 0.8in 0.75in; }
@@ -586,8 +587,8 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
 <!-- ANSWERS-AUTOSAVE START: paper-style pages, a clickable bubble sheet and typeable answer boxes that save in this browser. Delete from here to ANSWERS-AUTOSAVE END to remove. -->
 <style>
   @media screen {
-    html { background: #d9dade; }
-    body { max-width: none; margin: 0; padding: 28px 0 110px; background: transparent; }
+    html { background: #d8d8d4; }
+    body { max-width: none; margin: 0; padding: 80px 0 56px; background: transparent; }
     section.page { box-sizing: border-box; width: 8.5in; min-height: 11in; margin: 0 auto 28px;
                    padding: 0.7in 0.75in 0.8in; background: #fff;
                    box-shadow: 0 1px 3px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.08); }
@@ -604,21 +605,48 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
   textarea.ans-step { display: inline-block; vertical-align: top; width: calc(100% - 64px); padding: 1px 4px;
                       border: 0; border-bottom: 1px dotted #999; }
   textarea.ans-step:focus { border-bottom: 1px solid #1b3a8c; }
-  #ans-bar { position: fixed; right: 16px; bottom: 16px; z-index: 9999; display: flex; flex-wrap: wrap; gap: 8px;
-             align-items: center; max-width: calc(100vw - 32px); box-sizing: border-box; background: #fff; color: #111;
-             border: 1px solid #333; border-radius: 8px; padding: 8px 10px;
-             font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-             box-shadow: 0 2px 10px rgba(0,0,0,.15); }
-  #ans-bar button, #ans-copy button { font: inherit; color: #111; padding: 3px 8px; border: 1px solid #333;
-                                      border-radius: 5px; background: #f4f4f4; cursor: pointer; }
-  #ans-bar button:hover, #ans-copy button:hover { background: #e6e6e6; }
-  #ans-bar .ans-msg { color: #1f6f1f; }
-  #ans-copy { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.35); display: flex;
-              align-items: center; justify-content: center; font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; }
-  #ans-copy > div { background: #fff; color: #111; border-radius: 8px; padding: 14px; width: min(640px, calc(100vw - 32px)); }
-  #ans-copy textarea { box-sizing: border-box; width: 100%; height: 50vh; font: 9.6pt/1.35 Menlo, monospace; margin: 8px 0; }
+  #exam-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; height: 52px; box-sizing: border-box;
+              display: flex; align-items: center; gap: 18px; padding: 0 16px;
+              background: rgba(251,250,247,.94); -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+              border-bottom: 1px solid #c8c6bd; color: #2f2e2b;
+              font: 13.5px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  #exam-bar a.eb-home { color: #6d6b64; text-decoration: none; white-space: nowrap; padding: 6px 2px; }
+  #exam-bar a.eb-home:hover { color: #1c1c1a; }
+  #exam-bar .eb-sep { width: 1px; height: 22px; background: #d6d3ca; flex: none; }
+  #exam-bar .eb-title { white-space: nowrap; color: #1c1c1a; font: 600 16px/1.2 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  #exam-bar .eb-title span { font: 400 13.5px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #6d6b64; margin-left: 8px; }
+  #exam-bar .eb-grow { flex: 1; }
+  #exam-bar .eb-count { white-space: nowrap; color: #6d6b64; font-variant-numeric: tabular-nums; }
+  #exam-bar .eb-count b { color: #1c1c1a; font-weight: 600; }
+  #exam-bar .eb-status { white-space: nowrap; color: #8a887f; font-size: 12.5px; min-width: 7.5em; }
+  #exam-bar .eb-status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #3f8f5f; margin-right: 6px; vertical-align: 1px; }
+  #exam-bar .eb-status.busy::before { background: #c9a227; }
+  #exam-bar .eb-status.err { color: #a3361a; } #exam-bar .eb-status.err::before { background: #a3361a; }
+  #exam-bar button, #ans-copy button { font: 500 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; height: 30px; padding: 0 12px;
+              border: 1px solid #c8c6bd; border-radius: 5px; background: #fff; color: #1c1c1a; cursor: pointer; white-space: nowrap; }
+  #exam-bar button:hover, #ans-copy button:hover { background: #f1efe8; }
+  #exam-bar button.primary, #ans-copy button.primary { background: #1b3a8c; border-color: #1b3a8c; color: #fff; }
+  #exam-bar button.primary:hover, #ans-copy button.primary:hover { background: #22449e; }
+  #exam-bar button.quiet { border-color: transparent; background: transparent; color: #6d6b64; }
+  #exam-bar button.quiet:hover { color: #a3361a; background: transparent; }
+  #exam-bar button:focus-visible, #exam-bar a:focus-visible, #ans-copy button:focus-visible { outline: 2px solid #1b3a8c; outline-offset: 2px; }
+  #exam-bar .eb-actions { display: flex; gap: 8px; }
+  @media (max-width: 1060px) { #exam-bar .eb-title span, #exam-bar .eb-status { display: none; } }
+  @media (max-width: 760px) { #exam-bar { gap: 10px; padding: 0 10px; } #exam-bar .eb-title, #exam-bar .eb-sep, #exam-bar [data-act="sheet"] { display: none; }
+                              body { padding-top: 64px; } }
+  @media (max-width: 640px) { #exam-bar .eb-count { display: none; } }
+  #ans-copy { position: fixed; inset: 0; z-index: 10000; background: rgba(28,28,26,.42); display: flex; align-items: center; justify-content: center;
+              font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  #ans-copy > div { background: #fbfaf7; color: #2f2e2b; border-radius: 8px; padding: 20px 22px; width: min(680px, calc(100vw - 32px));
+                    box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  #ans-copy h3 { margin: 0 0 4px; font: 600 19px/1.3 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: #1c1c1a; }
+  #ans-copy p { margin: 0; color: #6d6b64; }
+  #ans-copy textarea { box-sizing: border-box; width: 100%; height: 48vh; font: 9.6pt/1.4 Menlo, monospace; margin: 14px 0; padding: 10px;
+                       border: 1px solid #c8c6bd; border-radius: 5px; background: #fff; color: #1b3a8c; resize: vertical; }
+  #ans-copy .eb-row { display: flex; justify-content: flex-end; gap: 8px; }
   @media print {
-    #ans-bar, #ans-copy { display: none; }
+    #exam-bar, #ans-copy { display: none; }
+    section.page { zoom: 1 !important; }
     .bubble .circle.picked { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
@@ -667,21 +695,52 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
   }
   paginate();
 
-  /* ---------- status bar ---------- */
+  /* ---------- toolbar ---------- */
+  var vnum = (label.match(/^V(\d+)/) || [])[1];
+  var home = location.protocol === 'file:' ? '../START-HERE.html' : '../';
   var bar = document.createElement('div');
-  bar.id = 'ans-bar';
-  bar.innerHTML = '<span class="ans-count"></span>' +
-    '<button type="button" data-act="sheet">Bubble sheet</button>' +
-    '<button type="button" data-act="copy">Copy answers</button>' +
-    '<button type="button" data-act="clear">Clear</button>' +
-    '<span class="ans-msg" aria-live="polite"></span>';
-  document.body.appendChild(bar);
-  var countEl = bar.querySelector('.ans-count');
-  var msgEl = bar.querySelector('.ans-msg');
-  function flash(text) {
+  bar.id = 'exam-bar';
+  bar.setAttribute('role', 'toolbar');
+  bar.setAttribute('aria-label', 'Exam tools');
+  bar.innerHTML =
+    '<a class="eb-home" href="' + home + '">&larr; Practice finals</a>' +
+    '<span class="eb-sep"></span>' +
+    '<span class="eb-title">' + (vnum ? 'Version ' + vnum : label) + '<span>CS 135 predicted final</span></span>' +
+    '<span class="eb-grow"></span>' +
+    '<span class="eb-count"></span>' +
+    '<span class="eb-status" aria-live="polite"></span>' +
+    '<span class="eb-actions">' +
+      '<button type="button" data-act="sheet">Bubble sheet</button>' +
+      '<button type="button" class="primary" data-act="copy">Copy answers</button>' +
+      '<button type="button" class="quiet" data-act="clear">Clear</button>' +
+    '</span>';
+  document.body.insertBefore(bar, document.body.firstChild);
+  var countEl = bar.querySelector('.eb-count');
+  var msgEl = bar.querySelector('.eb-status');
+  function setStatus(text, cls) {
     msgEl.textContent = text;
+    msgEl.className = 'eb-status' + (cls ? ' ' + cls : '');
+  }
+  function flash(text) {
+    var err = /could not/i.test(text);
+    setStatus(err ? 'Not saved' : text, err ? 'err' : '');
+    if (err) { msgEl.title = 'This browser is blocking storage, so answers will not be kept.'; return; }
     clearTimeout(flash.t);
-    flash.t = setTimeout(function () { msgEl.textContent = ''; }, 2000);
+    flash.t = setTimeout(function () { setStatus('Saved in this browser'); }, 1800);
+  }
+  setStatus('Saved in this browser');
+  if (!document.querySelector('link[rel~="icon"]')) {
+    var icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.href = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b3a8c'/%3E%3Ctext x='32' y='47' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23fff'%3E%CE%BB%3C/text%3E%3C/svg%3E";
+    document.head.appendChild(icon);
+  }
+
+  /* ---------- shrink the sheets to fit narrow screens ---------- */
+  function fit() {
+    var sheet = 8.5 * 96, room = document.documentElement.clientWidth - 16;
+    var z = room < sheet ? Math.max(0.35, room / sheet) : 1;
+    document.querySelectorAll('section.page').forEach(function (s) { s.style.zoom = z === 1 ? '' : String(z); });
   }
 
   /* ---------- bubble sheet ---------- */
@@ -774,6 +833,8 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
   }
   function scheduleSave() {
     clearTimeout(saveTimer);
+    clearTimeout(flash.t);
+    setStatus('Saving…', 'busy');
     saveTimer = setTimeout(function () { flash(saveTyped() ? 'Saved' : 'Could not save in this browser'); }, 400);
   }
   window.addEventListener('pagehide', function () { if (saveTimer) { clearTimeout(saveTimer); saveTyped(); } });
@@ -785,7 +846,7 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
       r.circles.forEach(function (c) { c.classList.toggle('picked', mc[r.q] === c.textContent.trim()); });
     });
     var nTyped = boxes.filter(function (b) { return b.ta.value.trim() !== ''; }).length;
-    countEl.textContent = 'MC ' + nMc + '/' + rows.length + ' · Written ' + nTyped + '/' + boxes.length;
+    countEl.innerHTML = 'Multiple choice <b>' + nMc + '</b>/' + rows.length + ' &nbsp;&middot;&nbsp; Written <b>' + nTyped + '</b>/' + boxes.length;
   }
   function summary() {
     var lines = [label + ' answers', '', 'MC: ' + rows.map(function (r) { return r.q + (mc[r.q] || '-'); }).join(' '), ''];
@@ -802,11 +863,18 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
   function showCopyBox(text) {
     var wrap = document.createElement('div');
     wrap.id = 'ans-copy';
-    wrap.innerHTML = '<div><b>Copy everything below (Cmd+C or Ctrl+C).</b>' +
-      '<textarea readonly></textarea><button type="button">Close</button></div>';
+    wrap.innerHTML = '<div role="dialog" aria-modal="true" aria-labelledby="ans-copy-h"><h3 id="ans-copy-h">Your answers</h3>' +
+      '<p>Copy everything below (Cmd+C or Ctrl+C) to keep it or send it to someone to mark.</p>' +
+      '<textarea readonly></textarea><div class="eb-row"><button type="button" class="primary" data-x="copy">Copy</button>' +
+      '<button type="button" data-x="close">Close</button></div></div>';
     var area = wrap.querySelector('textarea');
     area.value = text;
-    wrap.querySelector('button').addEventListener('click', function () { wrap.remove(); });
+    wrap.addEventListener('click', function (e) {
+      var x = e.target.getAttribute && e.target.getAttribute('data-x');
+      if (x === 'close' || e.target === wrap) { wrap.remove(); }
+      if (x === 'copy') { area.focus(); area.select(); try { document.execCommand('copy'); e.target.textContent = 'Copied'; } catch (err) {} }
+    });
+    wrap.addEventListener('keydown', function (e) { if (e.key === 'Escape') { wrap.remove(); } });
     document.body.appendChild(wrap);
     area.focus();
     area.select();
@@ -818,10 +886,11 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
     return Promise.resolve(false);
   }
   bar.addEventListener('click', function (e) {
-    var act = e.target && e.target.getAttribute ? e.target.getAttribute('data-act') : null;
+    var btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    var act = btn ? btn.getAttribute('data-act') : null;
     if (act === 'sheet' && rows.length) {
       var sheet = rows[0].circles[0].closest('section') || rows[0].circles[0].closest('table');
-      sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.scrollTo({ top: sheet.getBoundingClientRect().top + window.scrollY - 68, behavior: 'smooth' });
     } else if (act === 'copy') {
       if (saveTimer) { clearTimeout(saveTimer); saveTyped(); }
       var text = summary();
@@ -838,18 +907,10 @@ listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
   });
 
   render();
+  fit();
+  window.addEventListener('resize', fit);
 })();
 </script>
 <!-- ANSWERS-AUTOSAVE END -->
-<!-- PUBLIC-NAV START -->
-<style>
-  #home-link { position: fixed; left: 14px; top: 12px; z-index: 9998; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-               background: #fff; color: #17171a; border: 1px solid #333; border-radius: 8px; padding: 5px 10px; text-decoration: none;
-               box-shadow: 0 2px 10px rgba(0,0,0,.15); }
-  #home-link:hover { background: #f1f1ec; }
-  @media print { #home-link { display: none; } }
-</style>
-<a id="home-link" href="../">&larr; All practice finals</a>
-<!-- PUBLIC-NAV END -->
 </body>
 </html>
