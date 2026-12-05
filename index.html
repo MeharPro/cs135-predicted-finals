@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS 135 Predicted Finals: 9 practice exams</title>
+<meta name="description" content="Nine unofficial practice finals for CS 135 (University of Waterloo, Fall 2026), with solutions, marking schemes and tested Racket code.">
+<style>
+  :root { --bg:#fafaf7; --card:#ffffff; --ink:#17171a; --muted:#5d5d66; --rule:#e3e3dc; --accent:#2f6f4f; --accent-soft:#e8f1ec; --warn:#a3561a; --bar:#2f6f4f; --bar-bg:#ecece6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#141416; --card:#1c1c20; --ink:#ececef; --muted:#a2a2ab; --rule:#2e2e34; --accent:#7cc59d; --accent-soft:#1f2b24; --warn:#e3a06a; --bar:#7cc59d; --bar-bg:#2a2a30; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 28px 16px 40px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .card { background: var(--card); border:1px solid var(--rule); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .notice { border-left: 4px solid var(--warn); }
+  .stats { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 10px; }
+  .stat { background: var(--card); border:1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+  .stat b { display:block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 13px; }
+  table { width:100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--rule); text-align:left; vertical-align: middle; }
+  th { color: var(--muted); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  a { color: var(--accent); }
+  a.btn { display:inline-block; padding: 2px 9px; border-radius: 6px; background: var(--accent); color: var(--card); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .files a { white-space: nowrap; }
+  input[type=number] { width: 58px; padding: 4px 6px; border:1px solid var(--rule); border-radius:6px; background: var(--bg); color: var(--ink); font: inherit; text-align:right; }
+  input[type=text] { width: 100%; padding: 4px 6px; border:1px solid var(--rule); border-radius:6px; background: var(--bg); color: var(--ink); font: inherit; }
+  .bar { height: 8px; background: var(--bar-bg); border-radius: 4px; overflow:hidden; min-width: 70px; position: relative; }
+  .bar i { display:block; height:100%; background: var(--bar); width:0; }
+  .bar .mark { position:absolute; left: 50%; top:-2px; bottom:-2px; width:2px; background: var(--warn); }
+  ul.tips { margin: 6px 0 0; padding-left: 18px; }
+  ul.tips li { margin: 4px 0; }
+  footer { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; color: var(--muted); font-size: 13.5px; }
+  footer a { color: var(--muted); }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    table.tracker thead { display:none; }
+    table.tracker tr { display:block; border-bottom:1px solid var(--rule); padding: 8px 0; }
+    table.tracker td { display:flex; justify-content: space-between; gap: 10px; border:0; padding: 3px 0; }
+    table.tracker td::before { content: attr(data-label); color: var(--muted); font-size: 13px; }
+    table.tracker td.notes { display:block; } table.tracker td.notes::before { display:block; margin-bottom: 3px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>CS 135 Predicted Finals</h1>
+  <p class="sub">Nine full practice finals for CS 135 (University of Waterloo, Fall 2026), each with an answer key, a marking scheme and tested Racket code. Every version follows the same blueprint (105 marks: 23 multiple choice + 8 written questions) with all-new questions.</p>
+
+  <div class="card notice">
+    <b>Unofficial.</b> These are student-made practice papers, not real exams. They are not made, checked or endorsed by CS 135 course staff, and they are not based on any leaked material. The questions are original, written from the public course website and lecture topics. The real final is <b>Monday, December 14, 7:30&ndash;10:00 PM</b>; check the course Exams page for its official coverage.
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="days">&ndash;</b><span>days until the final</span></div>
+    <div class="stat"><b id="done">0 / 9</b><span>versions written</span></div>
+    <div class="stat"><b id="best">&ndash;</b><span>best score</span></div>
+    <div class="stat"><b id="avg3">&ndash;</b><span>average of last 3</span></div>
+  </div>
+
+  <div class="card">
+    <table class="tracker">
+      <thead><tr><th>Version</th><th>Suggested date</th><th>Exam</th><th>Solutions</th><th class="num">MC /46</th><th class="num">Written /59</th><th class="num">Total</th><th>Progress</th><th>Topics I missed</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="sub" style="margin:10px 0 0">Type your scores in to track them. The orange tick marks 50%. Scores and answers are saved in your own browser only; nothing is sent anywhere.</p>
+  </div>
+
+  <div class="card">
+    <b>How to use a version</b>
+    <ul class="tips">
+      <li><b>Online:</b> click <b>Take it</b>. Click the bubbles for multiple choice and type straight into the answer boxes. Everything saves in your browser as you go. <b>Copy answers</b> copies all of them as text.</li>
+      <li><b>On paper:</b> print the <b>PDF</b> and write it by hand.</li>
+      <li>Either way, do it in one <b>150-minute</b> sitting: no notes, no DrRacket. Then mark it with the solutions.</li>
+      <li>Open <code>solutions.rkt</code> in DrRacket (Intermediate Student with lambda) to run every answer and its tests, and to try your own code against them.</li>
+      <li>Question slots never move: Q3 is always trees, Q5 always abstract list functions, Q7 always strings + accumulators, and so on. If one slot keeps losing marks, that is your study target.</li>
+      <li>The weighting model behind the papers, and the mistakes most worth drilling, are in the <a href="V1-Nov27/solutions.html">Version 1 solutions</a>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <b>Academic integrity</b>
+    <ul class="tips">
+      <li>Every question here is a made-up practice problem. None of it is an assignment, and none of the solutions are assignment code. Questions that came out too close to a CS 135 assignment were replaced before this was published.</li>
+      <li>The CS 135 rules still apply to you: never post or share your own assignment code, here, on Discord or anywhere else.</li>
+      <li>Short pieces of lecture code (such as <code>find-path</code> or <code>flatten</code>) are printed in some questions, the way the real exams do. They belong to the CS 135 course notes.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <b>Fixed blueprint (every version)</b>
+    <table style="margin-top:6px">
+      <tr><th>Q</th><th>Topic</th><th class="num">Marks</th></tr>
+      <tr><td>1</td><td>23 multiple choice, spread over all lectures</td><td class="num">46</td></tr>
+      <tr><td>2</td><td>Stepping: ISL+lambda application, <code>local</code> &alpha;-conversion, <code>cond</code>/<code>and</code>/<code>or</code></td><td class="num">7</td></tr>
+      <tr><td>3</td><td>Binary trees / BSTs</td><td class="num">7</td></tr>
+      <tr><td>4</td><td>General trees, expression trees, mutual recursion</td><td class="num">10</td></tr>
+      <tr><td>5</td><td>Abstract list functions + <code>lambda</code> (no explicit recursion)</td><td class="num">8</td></tr>
+      <tr><td>6</td><td>Directed graphs and <code>find-path</code></td><td class="num">6</td></tr>
+      <tr><td>7</td><td>Strings + accumulative recursion</td><td class="num">8</td></tr>
+      <tr><td>8</td><td>Recursion on two lists, or a Nat and a list</td><td class="num">6</td></tr>
+      <tr><td>9</td><td><code>sort</code> + producing functions</td><td class="num">7</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <b>Found a mistake, or want to talk through a question?</b>
+    <p style="margin:6px 0 0">Open an issue on <a href="https://github.com/MeharPro/cs135-predicted-finals/issues">GitHub</a>, or ask on the <a href="https://discord.gg/kN9kRnFtZm">Discord</a>.</p>
+  </div>
+</main>
+<footer>
+  Made by <a href="https://github.com/MeharPro">Mehar Khanna</a> &middot; <a href="https://genclass.dev">GenClass</a> &middot; <a href="https://discord.gg/kN9kRnFtZm">Discord</a> &middot; <a href="https://github.com/MeharPro/cs135-predicted-finals">Source on GitHub</a> &middot; <a href="https://github.com/MeharPro/cs135-predicted-finals/blob/main/LICENSE">MIT License</a>
+</footer>
+<script>
+  const versions = [
+    ["V1","2026-11-27","V1-Nov27"],["V2","2026-11-29","V2-Nov29"],["V3","2026-12-01","V3-Dec01"],
+    ["V4","2026-12-03","V4-Dec03"],["V5","2026-12-05","V5-Dec05"],["V6","2026-12-07","V6-Dec07"],
+    ["V7","2026-12-09","V7-Dec09"],["V8","2026-12-11","V8-Dec11"],["V9","2026-12-13","V9-Dec13"]];
+  const KEY = "cs135-final-tracker-v1";
+  let data = {};
+  try { data = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { data = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (e) {} };
+  const fmt = d => new Date(d + "T12:00:00").toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"});
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const rows = document.getElementById("rows");
+  versions.forEach(([v, date, folder]) => {
+    const mmdd = folder.split("-")[1];
+    const d = data[v] || {};
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td data-label="Version"><b>${v}</b></td>
+      <td data-label="Suggested date">${fmt(date)}</td>
+      <td data-label="Exam" class="files"><a class="btn" href="${folder}/exam.html">Take it</a> <a href="${folder}/${v}-Exam-${mmdd}.pdf">PDF</a></td>
+      <td data-label="Solutions" class="files"><a href="${folder}/solutions.html">view</a> &middot; <a href="${folder}/${v}-Solutions-${mmdd}.pdf">PDF</a> &middot; <a href="${folder}/solutions.rkt" download>.rkt</a></td>
+      <td class="num" data-label="MC /46"><input type="number" min="0" max="46" data-v="${v}" data-k="mc" value="${esc(d.mc ?? "")}"></td>
+      <td class="num" data-label="Written /59"><input type="number" min="0" max="59" data-v="${v}" data-k="wr" value="${esc(d.wr ?? "")}"></td>
+      <td class="num" data-label="Total"><b id="t-${v}">&ndash;</b></td>
+      <td data-label="Progress"><div class="bar"><i id="b-${v}"></i><span class="mark"></span></div></td>
+      <td class="notes" data-label="Topics I missed"><input type="text" data-v="${v}" data-k="notes" value="${esc(d.notes ?? "")}" placeholder="e.g. Q4 mutual recursion, foldl order"></td>`;
+    rows.appendChild(tr);
+  });
+  function refresh() {
+    let done = 0, totals = [];
+    versions.forEach(([v]) => {
+      const d = data[v] || {};
+      const has = d.mc !== undefined && d.mc !== "" && d.wr !== undefined && d.wr !== "";
+      const t = has ? Number(d.mc) + Number(d.wr) : null;
+      document.getElementById("t-" + v).textContent = has ? `${t}/105` : "–";
+      document.getElementById("b-" + v).style.width = has ? Math.min(100, t / 105 * 100) + "%" : "0";
+      if (has) { done++; totals.push(t); }
+    });
+    document.getElementById("done").textContent = `${done} / 9`;
+    document.getElementById("best").textContent = totals.length ? `${Math.max(...totals)}/105` : "–";
+    const last = totals.slice(-3);
+    document.getElementById("avg3").textContent = last.length ? `${Math.round(last.reduce((a,b)=>a+b,0)/last.length)}/105` : "–";
+  }
+  rows.addEventListener("input", e => {
+    const el = e.target; const v = el.dataset.v, k = el.dataset.k; if (!v) return;
+    data[v] = data[v] || {}; data[v][k] = el.value; save(); refresh();
+  });
+  const exam = new Date("2026-12-14T19:30:00-05:00");
+  document.getElementById("days").textContent = Math.max(0, Math.ceil((exam - new Date()) / 86400000));
+  refresh();
+</script>
+</body>
+</html>

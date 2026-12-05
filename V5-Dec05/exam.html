@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Predicted Final V5</title>
+<style>
+  @page { size: letter; margin: 0.7in 0.75in 0.8in 0.75in; }
+  :root { --ink:#111; --muted:#555; --rule:#999; --box:#bbb; }
+  html { background:#fff; }
+  body { font-family: "Times New Roman", Times, serif; font-size: 11pt; line-height: 1.3; color: var(--ink); margin: 0 auto; max-width: 7in; background:#fff; }
+  code, pre, .mono { font-family: Menlo, "DejaVu Sans Mono", Consolas, monospace; font-size: 9.6pt; }
+  pre { margin: 4px 0 4px 18px; white-space: pre; line-height: 1.25; }
+  h1 { font-size: 22pt; text-align:center; margin: 0.2in 0 0.05in; font-weight: normal; }
+  h2 { font-size: 13pt; margin: 0 0 6px; }
+  .page { page-break-after: always; break-after: page; }
+  .page:last-child { page-break-after: auto; }
+  .center { text-align:center; }
+  .muted { color: var(--muted); }
+  .banner { border:2px solid #b00; color:#b00; text-align:center; padding:6px; font-weight:bold; margin: 8px 0 14px; letter-spacing: .02em; }
+  table.marks { border-collapse: collapse; margin: 12px auto; }
+  table.marks td, table.marks th { border:1px solid #333; padding: 3px 14px; text-align:center; }
+  .instr { border:1px solid #333; padding: 10px 14px; }
+  .instr li { margin: 3px 0; }
+  .q { margin: 0 0 10px; }
+  .q > .head { font-weight: bold; }
+  .mc { margin: 0 0 9px 6px; break-inside: avoid; page-break-inside: avoid; }
+  .mc ol { list-style: upper-alpha; margin: 4px 0 0 0; padding-left: 26px; }
+  .mc ol li { margin: 1px 0; }
+  .mc .stem b.num { margin-right: 4px; }
+  .part { margin: 10px 0 0 18px; break-inside: avoid; page-break-inside: avoid; }
+  .space { border: 1px dashed var(--box); border-radius: 3px; margin: 6px 0 0 18px; }
+  .s1 { height: 0.55in; } .s2 { height: 1.1in; } .s3 { height: 1.7in; } .s4 { height: 2.4in; } .s5 { height: 3.1in; } .s6 { height: 3.9in; }
+  .steps div { margin: 14px 0 0 30px; font-style: italic; }
+  .steps div span { display:inline-block; width: 60px; }
+  .foot { font-size: 9pt; color: var(--muted); text-align:center; margin-top: 10px; }
+  .bubble { border-collapse: collapse; margin: 8px auto; }
+  .bubble td { padding: 4px 9px; font-family: Menlo, monospace; font-size: 10pt; }
+  .bubble td.n { text-align:right; font-weight:bold; padding-right: 14px; }
+  .circle { display:inline-block; width:18px; height:18px; border:1px solid #333; border-radius:50%; text-align:center; line-height:18px; font-size:8.5pt; }
+  .two { columns: 2; column-gap: 30px; }
+  .tight p { margin: 4px 0; }
+  .note { font-size: 10pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page">
+  <p class="center muted" style="margin-top:0.3in">University of Waterloo &middot; CS 135 &middot; Fall 2026</p>
+  <h1>PREDICTED Final Examination</h1>
+  <p class="center" style="font-size:13pt;margin:2px 0 4px"><b>Version 5 of 9</b> &middot; write on Sat Dec 5</p>
+  <p class="center">Practice paper, built from F26 course evidence &middot; <b>unofficial</b></p>
+  <div class="banner">NOT AN OFFICIAL EXAM. Original practice questions written for your own studying.</div>
+
+  <table class="marks" style="margin-top:6px">
+    <tr><th colspan="2">Real final (from the course website)</th></tr>
+    <tr><td>Date</td><td>Monday, December 14, 2026</td></tr>
+    <tr><td>Time</td><td>7:30 PM to 10:00 PM (150 minutes)</td></tr>
+    <tr><td>Aids</td><td>None. Closed book, no calculators.</td></tr>
+  </table>
+
+  <p style="margin:18px 0 6px"><b>How to use this paper.</b> Study first. Then print this and write it by hand in one 150-minute sitting with no notes and no DrRacket. Only after that, mark it with the separate solutions file and type your code into DrRacket to check it.</p>
+
+  <table class="marks">
+    <tr><th>Question</th><th>Topic</th><th>Marks</th><th>Score</th></tr>
+    <tr><td>1</td><td style="text-align:left">Multiple choice (23 &times; 2)</td><td>46</td><td></td></tr>
+    <tr><td>2</td><td style="text-align:left">Stepping: local, map, an error</td><td>7</td><td></td></tr>
+    <tr><td>3</td><td style="text-align:left">Binary trees: paths and leaves</td><td>7</td><td></td></tr>
+    <tr><td>4</td><td style="text-align:left">General trees &amp; expression trees</td><td>10</td><td></td></tr>
+    <tr><td>5</td><td style="text-align:left">Abstract list functions &amp; matrices</td><td>8</td><td></td></tr>
+    <tr><td>6</td><td style="text-align:left">Directed graphs</td><td>6</td><td></td></tr>
+    <tr><td>7</td><td style="text-align:left">Strings &amp; accumulative recursion</td><td>8</td><td></td></tr>
+    <tr><td>8</td><td style="text-align:left">Two lists in lockstep</td><td>6</td><td></td></tr>
+    <tr><td>9</td><td style="text-align:left">Sorting &amp; producing functions</td><td>7</td><td></td></tr>
+    <tr><th></th><th>Total</th><th>105</th><th></th></tr>
+  </table>
+  <p class="foot">105 marks = the midterm's 77 marks / 110 min, scaled to 150 min. Multiple choice keeps the midterm's 44% share.</p>
+</section>
+
+<!-- ============ INSTRUCTIONS ============ -->
+<section class="page">
+  <div class="instr">
+    <b>Instructions</b>
+    <ul>
+      <li>Predicted coverage: <b>L01 to L22</b>, plus L23 if it is taught. Expect about 30% on L01&ndash;L12 and 70% on L13&ndash;L22.</li>
+      <li>All code is to use <b>&ldquo;Intermediate Student with lambda&rdquo;</b>.</li>
+      <li>Each question says which design recipe components it needs. Unless a question says otherwise:
+        <ul>
+          <li>You may define helper functions. Helpers need no purpose, contract or tests.</li>
+          <li>Tests use <code>check-expect</code> or <code>check-within</code> and must differ from the examples in the question.</li>
+          <li>Contracts include any needed <code>Requires:</code> clauses. You will not be asked to write contracts for higher-order functions.</li>
+        </ul></li>
+      <li>You may use the constructs allowed up to the end of Lecture 21:
+<pre style="margin-left:6px; font-size:8.9pt">( ) [ ] + - * / = &lt; &gt; &lt;= &gt;= ; '
+abs acos add1 and append asin atan boolean? build-list char? char=? char&lt;?
+check-expect check-within cond cons cons? cos define e else empty empty?
+even? exp expt false filter first foldl foldr inexact? lambda length list
+list? local log map max min not number? odd? or pi quotient random remainder
+rest reverse second sin sort sqr sqrt string? string=? string&lt;? string-&gt;list
+list-&gt;string string-append sub1 symbol? symbol=? tan third true zero?
+listof Any anyof Atom Bool Char Int Nat Num Rat Str Sym</pre></li>
+      <li>Unless a question says otherwise, you may use any kind of recursion and any abstract list function. <b>&ldquo;No explicit recursion&rdquo;</b> means no function may apply itself, directly or mutually. Use <code>filter</code>, <code>map</code>, <code>foldr</code>, <code>foldl</code>, <code>build-list</code> and <code>lambda</code> instead.</li>
+      <li>Where a list value is required, you may use <code>cons</code>, <code>list</code> or quote notation. In stepping questions, switching between these notations is not a step.</li>
+      <li>Functions from lecture that a question reprints may be used without redefining them.</li>
+      <li>Do not ask about the interpretation of a question. If you are unsure, state your assumptions and continue.</li>
+      <li>If you need more space, use the back of a page and say so clearly in the answer space.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ Q1 MULTIPLE CHOICE ============ -->
+<section class="page">
+  <h2>1. (46 points) Multiple choice</h2>
+  <p>Each part is worth 2 points. Record your answers on the bubble sheet on the last page.</p>
+
+  <div class="mc"><div class="stem"><b class="num">(1)</b> Assume <code>(define (g x y) (- (* 2 x) y))</code> has been evaluated. In &ldquo;Intermediate Student with lambda&rdquo;, what is the <i>first</i> substitution step of <code>(g 3 4)</code>?</div>
+    <ol>
+      <li><code>(- (* 2 3) 4)</code></li>
+      <li><code>((lambda (x y) (- (* 2 x) y)) 3 4)</code></li>
+      <li><code>(lambda (x y) (- (* 2 3) 4))</code></li>
+      <li><code>(- 6 4)</code></li>
+      <li><code>((lambda (3 4) (- (* 2 3) 4)))</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(2)</b> <code>(sin pi)</code> evaluates to <code>#i1.2246467991473532e-16</code>. Which of these tests <i>passes</i>?</div>
+    <ol>
+      <li><code>(check-expect (sin pi) 0)</code></li>
+      <li><code>(check-expect (sin pi) #i0.0)</code></li>
+      <li><code>(check-within (sin pi) 1 0.0001)</code></li>
+      <li><code>(check-within (sin pi) 0 0.0001)</code></li>
+      <li><code>(check-expect (= (sin pi) 0) true)</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(3)</b> Which expression produces the same value as <code>'(1 (a b) () "c")</code>?</div>
+    <ol>
+      <li><code>(list 1 (list 'a 'b) empty "c")</code></li>
+      <li><code>(list 1 (list 'a 'b) (list empty) "c")</code></li>
+      <li><code>(cons 1 (cons (list 'a 'b) (cons "c" empty)))</code></li>
+      <li><code>(list 1 (list 'a 'b) 'empty "c")</code></li>
+      <li><code>(list 1 (list a b) empty "c")</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(4)</b> Recall insertion sort from lecture (L08), renamed <code>isort</code> here because <code>sort</code> is now built in:</div>
+<pre>(define (insert n lst)
+  (cond [(empty? lst) (cons n empty)]
+        [(&lt; n (first lst)) (cons n lst)]
+        [else (cons (first lst) (insert n (rest lst)))]))
+(define (isort lst)
+  (cond [(empty? lst) empty]
+        [else (insert (first lst) (isort (rest lst)))]))</pre>
+    For which of these lists does <code>isort</code> take the most steps?
+    <ol>
+      <li><code>(list 1 2 3 4 5)</code></li>
+      <li><code>(list 2 1 4 3 5)</code></li>
+      <li><code>(list 1 3 5 2 4)</code></li>
+      <li><code>(list 5 1 2 3 4)</code></li>
+      <li><code>(list 5 4 3 2 1)</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(5)</b> Recall <code>first-n</code> and <code>rest-n</code> from lecture:</div>
+<pre>(define (first-n n lst)
+  (cond [(or (empty? lst) (zero? n)) empty]
+        [else (cons (first lst) (first-n (sub1 n) (rest lst)))]))
+(define (rest-n n lst)
+  (cond [(or (empty? lst) (zero? n)) lst]
+        [else (rest-n (sub1 n) (rest lst))]))</pre>
+    Which expression produces <code>(list 3 4)</code>?
+    <ol>
+      <li><code>(rest-n 2 (first-n 2 (list 1 2 3 4 5)))</code></li>
+      <li><code>(first-n 4 (rest-n 2 (list 1 2 3 4 5)))</code></li>
+      <li><code>(first-n 2 (rest-n 2 (list 1 2 3 4 5)))</code></li>
+      <li><code>(first-n 3 (rest-n 3 (list 1 2 3 4 5)))</code></li>
+      <li><code>(rest-n 3 (list 1 2 3 4))</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(6)</b> What does <code>(sort (list #\b #\Z #\a #\Y) char&lt;?)</code> produce?</div>
+    <ol>
+      <li><code>(list #\a #\b #\Y #\Z)</code></li>
+      <li><code>(list #\Y #\Z #\a #\b)</code></li>
+      <li><code>(list #\a #\Y #\b #\Z)</code></li>
+      <li><code>(list #\b #\a #\Z #\Y)</code></li>
+      <li>An error: <code>sort</code> cannot sort characters.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(7)</b> Recall <code>mk-node</code> and the accessors from lecture, and consider <code>in-order</code>:</div>
+<pre>(define (mk-node label left right) (list label left right))
+(define (get-label bt) (first bt))
+(define (get-left bt)  (second bt))
+(define (get-right bt) (third bt))
+(define (in-order bt)
+  (cond [(empty? bt) empty]
+        [else (append (in-order (get-left bt))
+                      (list (get-label bt))
+                      (in-order (get-right bt)))]))
+(define t7 (mk-node 6 (mk-node 2 (mk-node 8 empty empty) empty)
+                    (mk-node 5 empty (mk-node 1 empty empty))))</pre>
+    What does <code>(in-order t7)</code> produce?
+    <ol>
+      <li><code>(list 6 2 8 5 1)</code></li>
+      <li><code>(list 1 2 5 6 8)</code></li>
+      <li><code>(list 8 2 1 5 6)</code></li>
+      <li><code>(list 8 2 6 5 1)</code></li>
+      <li><code>(list 2 8 6 5 1)</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(8)</b> In L18&rsquo;s alternative expression trees, the operators <code>+</code> and <code>*</code> themselves are stored in the tree, and <code>apply-exp</code> becomes:</div>
+<pre>;; apply-exp: (Num Num -&gt; Num) (listof AExp) -&gt; Num
+(define (apply-exp op args)
+  (cond [(empty? args) (op)]
+        [else (op (eval (first args)) (apply-exp op (rest args)))]))</pre>
+    The lecture asks whether this contract is really correct. What is the problem with it?
+    <ol>
+      <li>When <code>args</code> is empty it evaluates <code>(op)</code> with no arguments, so <code>op</code> must also accept zero arguments, which <code>(Num Num -&gt; Num)</code> does not say.</li>
+      <li><code>op</code> is a symbol such as <code>'+</code>, so its type is <code>Sym</code>, not a function.</li>
+      <li><code>apply-exp</code> produces a list, not a <code>Num</code>.</li>
+      <li><code>+</code> and <code>*</code> can consume only exactly two arguments, so <code>(op)</code> is always an error.</li>
+      <li>A <code>(listof AExp)</code> can never be empty, so the first question is never true.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(9)</b> What happens when this program is run?</div>
+<pre>(define (area r)
+  (local [(define pi-ish 22/7)]
+    (* pi-ish r r)))
+(define c (* 2 pi-ish 7))</pre>
+    <ol>
+      <li><code>c</code> is bound to 44.</li>
+      <li><code>c</code> is bound to 0, because <code>pi-ish</code> has no value outside <code>area</code>.</li>
+      <li><code>c</code> is bound to 44, but only if <code>(area 7)</code> is evaluated first, because &alpha;-conversion lifts <code>pi-ish</code> to the top level.</li>
+      <li>An error: <code>pi-ish</code> shadows the built-in constant <code>pi</code>.</li>
+      <li>An error: <code>pi-ish</code> is not defined outside the <code>local</code>.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(10)</b> What is the value of <code>(filter (lambda (x) (and (even? x) (&gt; x 4))) (list 2 6 3 8 4 10 7))</code>?</div>
+    <ol>
+      <li><code>(list 2 6 8 4 10)</code></li>
+      <li><code>(list 6 3 8 10 7)</code></li>
+      <li><code>(list 6 8 10)</code></li>
+      <li><code>(list 6 8 4 10)</code></li>
+      <li><code>(list 2 4)</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(11)</b> Assume <code>(define (make-adder n) (lambda (m) (+ n m)))</code>. What does <code>(make-adder 5)</code> produce?</div>
+    <ol>
+      <li><code>5</code></li>
+      <li><code>(lambda (m) (+ 5 m))</code></li>
+      <li><code>(lambda (n m) (+ n m))</code></li>
+      <li><code>(+ 5 m)</code></li>
+      <li>An error: <code>make-adder</code> needs two arguments.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(12)</b> Which contract for <code>build-list</code> matches the one given in lectures?</div>
+    <ol>
+      <li><code>build-list: (Nat -&gt; X) Nat -&gt; (listof X)</code></li>
+      <li><code>build-list: Nat X -&gt; (listof X)</code></li>
+      <li><code>build-list: Nat (X -&gt; Nat) -&gt; (listof Nat)</code></li>
+      <li><code>build-list: (listof Nat) (Nat -&gt; X) -&gt; (listof X)</code></li>
+      <li><code>build-list: Nat (Nat -&gt; X) -&gt; (listof X)</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(13)</b> What is the value of <code>(foldl cons (list 'z) (list 'a (list 'b 'c) 'd))</code>?</div>
+    <ol>
+      <li><code>(list 'a (list 'b 'c) 'd 'z)</code></li>
+      <li><code>(list 'd 'c 'b 'a 'z)</code></li>
+      <li><code>(list 'z 'd (list 'b 'c) 'a)</code></li>
+      <li><code>(list 'd (list 'b 'c) 'a 'z)</code></li>
+      <li><code>(list 'd (list 'c 'b) 'a 'z)</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(14)</b> What is the value of <code>(map list (list 'a 'b 'c) (build-list 3 add1))</code>?</div>
+    <ol>
+      <li><code>(list (list 'a 1) (list 'b 2) (list 'c 3))</code></li>
+      <li><code>(list 'a 1 'b 2 'c 3)</code></li>
+      <li><code>(list (list 'a 'b 'c) (list 1 2 3))</code></li>
+      <li><code>(list (list 'a 0) (list 'b 1) (list 'c 2))</code></li>
+      <li>An error: <code>list</code> cannot be passed to <code>map</code>.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(15)</b> Recall the generalized <code>merge</code> from lecture (L18):</div>
+<pre>(define (merge &lt;? lst1 lst2)
+  (cond [(empty? lst1) lst2]
+        [(empty? lst2) lst1]
+        [(&lt;? (first lst1) (first lst2))
+         (cons (first lst1) (merge &lt;? (rest lst1) lst2))]
+        [else (cons (first lst2) (merge &lt;? lst1 (rest lst2)))]))</pre>
+    What does the following produce?
+<pre>(merge (lambda (a b) (&lt; (second a) (second b)))
+       (list (list 'a 1) (list 'b 3))
+       (list (list 'c 1) (list 'd 2)))</pre>
+    <ol>
+      <li><code>(list (list 'a 1) (list 'c 1) (list 'd 2) (list 'b 3))</code></li>
+      <li><code>(list (list 'a 1) (list 'b 3) (list 'c 1) (list 'd 2))</code></li>
+      <li><code>(list (list 'c 1) (list 'a 1) (list 'd 2) (list 'b 3))</code></li>
+      <li><code>(list (list 'c 1) (list 'd 2) (list 'a 1) (list 'b 3))</code></li>
+      <li>An error: <code>&lt;?</code> must be a built-in function.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(16)</b> Recall <code>find-path</code> for DAGs from lecture, the version <i>without</i> a <code>seen</code> accumulator:</div>
+<pre>;; (neighbours v g) produces the list of out-neighbours of v in g
+(define (find-path orig dest g)
+  (cond [(symbol=? orig dest) (list dest)]
+        [else (local [(define nbrs (neighbours orig g))
+                      (define path (find-path/list nbrs dest g))]
+                (cond [(empty? path) empty]
+                      [else (cons orig path)]))]))
+(define (find-path/list nbrs dest g)
+  (cond [(empty? nbrs) empty]
+        [else (local [(define path (find-path (first nbrs) dest g))]
+                (cond [(empty? path) (find-path/list (rest nbrs) dest g)]
+                      [else path]))]))</pre>
+    <div>Let <code>(define cg '((P (Q)) (Q (R P)) (R ()) (S ())))</code>. What happens when <code>find-path</code> evaluates <code>(find-path 'P 'S cg)</code>?</div>
+    <ol>
+      <li>It produces <code>empty</code>, because S cannot be reached from P.</li>
+      <li>It produces <code>'(P S)</code>.</li>
+      <li>It produces <code>'(P Q R)</code>.</li>
+      <li>It produces an error, because P is visited twice.</li>
+      <li>It never terminates: after R fails, it tries Q&rsquo;s next neighbour P, and the search P &rarr; Q &rarr; &hellip; repeats forever.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(17)</b> Which function follows the Rules for Recursion (final version, L09)?</div>
+    <ol>
+      <li><code>(define (f n) (cond [(zero? n) 1] [else (* 2 (f (sub1 n)))]))</code></li>
+      <li><code>(define (f n) (cond [(zero? n) 1] [else (* 2 (f (quotient n 2)))]))</code></li>
+      <li><code>(define (f n) (cond [(zero? n) 0] [else (+ n (f (- n 2)))]))</code></li>
+      <li><code>(define (f n m) (cond [(zero? m) n] [else (f m (remainder n m))]))</code></li>
+      <li><code>(define (f n lim) (cond [(&gt; n lim) 0] [else (+ n (f (add1 n) lim))]))</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(18)</b> In L14, what does it mean to say that a function uses <i>general</i> recursion?</div>
+    <ol>
+      <li>It always uses an accumulator.</li>
+      <li>It need not follow the Rules for Recursion. &ldquo;General recursion&rdquo; covers both structural recursion and generative recursion, whose recursive arguments are produced by a computation, as in <code>euclid</code>&rsquo;s <code>(remainder n m)</code>.</li>
+      <li>It must recur on two arguments in lockstep.</li>
+      <li>It is recursion on general trees (NTrees) only.</li>
+      <li>It is always more efficient than structural recursion.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(19)</b> Which of the following expressions produces an error?</div>
+    <ol>
+      <li><code>(random 1)</code></li>
+      <li><code>(+ 1 (random 2))</code></li>
+      <li><code>(random 100)</code></li>
+      <li><code>(random 0)</code></li>
+      <li><code>(* 0 (random 5))</code></li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(20)</b> Which statement describes a <i>pseudorandom number generator</i> (PRNG), as presented in lectures?</div>
+    <ol>
+      <li>A hardware device that measures quantum noise to produce truly random numbers.</li>
+      <li>A function that produces each of the numbers 0 to <i>n</i>&minus;1 exactly once, in a random order.</li>
+      <li>A deterministic function that consumes a state and produces a number that appears random together with a new state. Starting from the same seed, it always produces the same sequence.</li>
+      <li>A function that uses only our substitution rules to produce truly random numbers.</li>
+      <li>A device that lets a computer compute things it otherwise could not.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(21)</b> Charles Babbage is best known for:</div>
+    <ol>
+      <li>one of the first compilers, and ideas that led to COBOL</li>
+      <li>the EDVAC report describing the stored-program computer</li>
+      <li>proving that mathematics is incomplete</li>
+      <li>the lambda calculus</li>
+      <li>the Difference Engine and the Analytical Engine, mechanical computers too ambitious to build in his time</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(22)</b> Which statement about Katherine Johnson is correct?</div>
+    <ol>
+      <li>She began at NASA as a human computer and performed trajectory analysis for America&rsquo;s first human spaceflight (1961).</li>
+      <li>She designed the Lisp programming language.</li>
+      <li>She shared the 2018 Turing Award for work on deep neural networks.</li>
+      <li>She wrote articles explaining Babbage&rsquo;s Analytical Engine and is often called the first programmer.</li>
+      <li>She led the team that wrote the WATFOR compiler.</li>
+    </ol></div>
+
+  <div class="mc"><div class="stem"><b class="num">(23)</b> Recall <code>countdown</code> from lecture (L08):</div>
+<pre>(define (countdown n)
+  (cond [(zero? n) empty]
+        [else (cons n (countdown (sub1 n)))]))</pre>
+    In lecture, <code>(countdown 0)</code> took 4 steps and <code>(countdown 10)</code> took 64 steps. How many steps does <code>(countdown 100)</code> take, and how is its efficiency described?
+    <ol>
+      <li>400 steps; linear in <i>n</i></li>
+      <li>640 steps; linear in <i>n</i></li>
+      <li>1000 steps; quadratic in <i>n</i></li>
+      <li>604 steps; linear in the value of <i>n</i></li>
+      <li>About 10 steps; constant, because the argument is a single number</li>
+    </ol></div>
+</section>
+
+<!-- ============ Q2 STEPPING ============ -->
+<section class="page">
+  <h2>2. (7 points) Stepping</h2>
+  <p>Assume all definitions shown have already been evaluated. Write the requested substitution steps and the final value of each expression. If the evaluation would produce an error, describe the error. You do not need to rewrite definitions or recopy values already in final form. Remember that this is <b>Intermediate Student with lambda</b>.</p>
+  <div class="part"><b>(a)</b> (3 points) Write the <b>first, second and third</b> steps, and the final value.
+<pre>(define (f n)
+  (local [(define a (+ n 2))
+          (define b (* a 3))]
+    (- b n)))
+(f 4)</pre>
+    <div class="steps"><div><span>[1st] &rArr;</span></div><div style="margin-top:34px"><span>[2nd] &rArr;</span></div><div style="margin-top:34px"><span>[3rd] &rArr;</span></div><div style="margin-top:34px"><span>[final] &rArr;</span></div></div>
+  </div>
+  <div class="part" style="margin-top:26px"><b>(b)</b> (2 points) Write the <b>first and second</b> steps, and the final value.
+<pre>(rest (map (lambda (x) (+ x 1)) (list 5 (* 2 3))))</pre>
+    <div class="steps"><div><span>[1st] &rArr;</span></div><div style="margin-top:30px"><span>[2nd] &rArr;</span></div><div style="margin-top:30px"><span>[final] &rArr;</span></div></div>
+  </div>
+  <div class="part" style="margin-top:26px"><b>(c)</b> (2 points) Write the <b>first and second</b> steps, and the final value.
+<pre>(define code 5)
+(cond [(and (number? code) (&gt; code 9)) 'big]
+      [(symbol=? code 'go) 'run]
+      [else 'wait])</pre>
+    <div class="steps"><div><span>[1st] &rArr;</span></div><div style="margin-top:30px"><span>[2nd] &rArr;</span></div><div style="margin-top:30px"><span>[final] &rArr;</span></div></div>
+  </div>
+</section>
+
+<!-- ============ Q3 BINARY TREES ============ -->
+<section class="page">
+  <h2>3. (7 points) Binary trees</h2>
+  <p>Recall binary trees from lecture, with the helper functions <code>mk-node</code>, <code>get-label</code>, <code>get-left</code> and <code>get-right</code>. In this question the labels are natural numbers, but the tree is <i>not</i> necessarily a BST, and a label may appear more than once.</p>
+<pre>;; A BT is one of
+;; * empty
+;; * (list Nat BT BT)
+(define (mk-node label left right) (list label left right))
+(define (get-label bt) (first bt))   (define (get-left bt) (second bt))
+(define (get-right bt) (third bt))
+(define bt5
+  (mk-node 4
+           (mk-node 9 (mk-node 2 empty empty) (mk-node 7 empty empty))
+           (mk-node 1 empty (mk-node 7 (mk-node 3 empty empty) empty))))</pre>
+  <div class="part"><b>(a)</b> (1 point) <code>label-path</code> consumes a label <code>n</code> and a BT. It produces the list of labels on the path from the root down to a node labelled <code>n</code>, or <code>empty</code> if <code>n</code> is not in the tree. If <code>n</code> appears more than once, it uses the first one found when each node is checked before its left subtree, and the left subtree is searched before the right. Write the <b>contract</b> for <code>label-path</code>.</div>
+  <div class="space s1"></div>
+  <div class="part"><b>(b)</b> (3 points) <b>Write the function</b> <code>label-path</code>. For example, <code>(label-path 7 bt5)</code> &rArr; <code>(list 4 9 7)</code>, <code>(label-path 3 bt5)</code> &rArr; <code>(list 4 1 7 3)</code> and <code>(label-path 8 bt5)</code> &rArr; <code>empty</code>. For full marks, your function must take linear time: it may search each subtree at most once, so it cannot use <code>bt-contains?</code>. Use <code>local</code>. No other design recipe components are required.</div>
+  <div class="space s3" style="height:1.55in"></div>
+  <div class="part"><b>(c)</b> (3 points) <b>Write the function</b> <code>count-leaves: BT -&gt; Nat</code>. A <i>leaf</i> is a node whose left and right subtrees are both empty. For example, <code>(count-leaves bt5)</code> &rArr; <code>3</code> and <code>(count-leaves empty)</code> &rArr; <code>0</code>. No other design recipe components are required.</div>
+  <div class="space s3" style="height:1.55in"></div>
+</section>
+
+<!-- ============ Q4 GENERAL TREES ============ -->
+<section class="page">
+  <h2>4. (10 points) General trees</h2>
+<pre>;; An NTree is one of
+;; * Num
+;; * (cons NTree (listof NTree))</pre>
+  <div class="part"><b>(a)</b> (4 points) <code>nt-max</code> produces the largest number in an NTree. The numbers may be negative.
+<pre>(check-expect (nt-max (list 3 (list 8 1) (list (list 6 8) 2))) 8)
+(check-expect (nt-max (list -4 (list -9 -2) (list (list -7)))) -2)</pre>
+  <b>Write the function</b> <code>nt-max: NTree -&gt; Num</code>. You may use explicit recursion or abstract list functions. No other design recipe components are required.</div>
+  <div class="space s4"></div>
+  <p style="margin-top:14px">For part (b), recall the alternative expression trees from L18, which store the functions <code>+</code> and <code>*</code> themselves:</p>
+<pre>;; An AExp is one of
+;; * Num
+;; * (cons (anyof + *) (listof AExp))
+(define (eval exp)
+  (cond [(number? exp) exp]
+        [else (apply-exp (first exp) (rest exp))]))
+(define (apply-exp op args)
+  (cond [(empty? args) (op)]
+        [else (op (eval (first args)) (apply-exp op (rest args)))]))</pre>
+  <div class="part"><b>(b)</b> (2 points) What is the value of the expression below? Briefly justify your answer, including the values of <code>(+)</code> and <code>(*)</code>.
+<pre>(eval (list * (list + (list *) (list +) 4) (list + 2 (list * 3))))</pre></div>
+  <div class="space s1"></div>
+</section>
+<section class="page">
+  <div class="part"><b>(c)</b> (4 points) For this part, use the AExp from L15, with the symbols <code>'+</code> and <code>'*</code>. The <i>arity</i> of an operator is the number of arguments it is applied to. <b>Write the function</b> <code>aexp-max-arity</code>, which consumes an AExp and produces the largest arity of any operator in it, or 0 if it contains no operator. For example, <code>(aexp-max-arity (list '+ (list '* 2 3 4 5) 1 (list '+)))</code> &rArr; <code>4</code> and <code>(aexp-max-arity 7)</code> &rArr; <code>0</code>.<br>
+  <b>You must use mutual recursion. Do not use abstract list functions.</b> Include a <b>contract</b> for every function you write.</div>
+  <div class="space s5"></div>
+
+  <!-- ============ Q5 ALF ============ -->
+  <h2 style="margin-top:22px">5. (8 points) Abstract list functions</h2>
+  <p><b>For this whole question: no explicit recursion and no named helper functions.</b> Use abstract list functions and <code>lambda</code>.</p>
+  <div class="part"><b>(a)</b> (2 points) Fill in the blank so that <code>rev-negate</code> produces the negation of each element of <code>lst</code>, in reverse order. For example, <code>(rev-negate (list 1 -2 3))</code> &rArr; <code>(list -3 2 -1)</code>.
+<pre>(define (rev-negate lst)
+  (foldl ________________________________________ empty lst))</pre></div>
+  <div class="space s2"></div>
+</section>
+
+<section class="page">
+  <p>For parts (b) and (c), a matrix is a list of rows:</p>
+<pre>;; A Matrix is a (listof (listof Num))
+;; Requires: all rows have the same length, which is at least 1</pre>
+  <div class="part"><b>(b)</b> (3 points) <b>Write the function</b> <code>scale-matrix: Num Matrix -&gt; Matrix</code>. <code>(scale-matrix k m)</code> multiplies every entry of <code>m</code> by <code>k</code>. For example, <code>(scale-matrix 2 (list (list 1 2 3) (list 4 5 6)))</code> &rArr; <code>(list (list 2 4 6) (list 8 10 12))</code>.</div>
+  <div class="space s3"></div>
+  <div class="part"><b>(c)</b> (3 points) <b>Write the function</b> <code>column-sums: Matrix -&gt; (listof Num)</code>, with <code>;; Requires: m is non-empty</code>. It produces the sum of each column, in order. For example, <code>(column-sums (list (list 1 2 3) (list 4 5 6) (list 10 20 30)))</code> &rArr; <code>(list 15 27 39)</code>. <span class="note">Hint: <code>map</code> can consume two lists.</span></div>
+  <div class="space s4"></div>
+</section>
+
+<!-- ============ Q6 GRAPHS ============ -->
+<section class="page">
+  <h2>6. (6 points) Directed graphs</h2>
+  <p>Recall the graph representation and <code>find-path</code> for DAGs from lecture:</p>
+<pre>;; A Graph is a (listof (list Sym (listof Sym)))   ; node, out-neighbours
+(define (neighbours v g)
+  (cond [(empty? g) empty]
+        [(symbol=? v (first (first g))) (second (first g))]
+        [else (neighbours v (rest g))]))
+(define (find-path orig dest g)
+  (cond [(symbol=? orig dest) (list dest)]
+        [else (local [(define nbrs (neighbours orig g))
+                      (define path (find-path/list nbrs dest g))]
+                (cond [(empty? path) empty]
+                      [else (cons orig path)]))]))
+(define (find-path/list nbrs dest g)
+  (cond [(empty? nbrs) empty]
+        [else (local [(define path (find-path (first nbrs) dest g))]
+                (cond [(empty? path) (find-path/list (rest nbrs) dest g)]
+                      [else path]))]))
+
+(define g5 '((S (A B)) (A (C D)) (B (T)) (C (E)) (D (T)) (E ()) (T ())))</pre>
+  <div class="part"><b>(a)</b> (2 points) What does <code>(find-path 'S 'T g5)</code> produce? Which application of <code>find-path</code> is the first to produce <code>empty</code>, and what does the backtracking do after that?</div>
+  <div class="space s2"></div>
+  <div class="part"><b>(b)</b> (4 points) A <i>source</i> is a node with no edges into it. <b>Write the function</b> <code>sources: Graph -&gt; (listof Sym)</code>. It produces the sources of the graph, in the order they appear in the graph. For example, <code>(sources g5)</code> &rArr; <code>'(S)</code> and <code>(sources '((A (C)) (B (C D)) (C ()) (D ())))</code> &rArr; <code>'(A B)</code>. <b>No explicit recursion.</b> No other design recipe components are required.</div>
+  <div class="space s4"></div>
+</section>
+
+<!-- ============ Q7 STRINGS + ACC ============ -->
+<section class="page">
+  <h2>7. (8 points) Strings and accumulative recursion</h2>
+  <p>A string is a <i>palindrome</i> if, once all its spaces are removed, it reads the same forwards and backwards. <code>palindrome?</code> consumes a string and produces <code>true</code> exactly when it is a palindrome.</p>
+<pre>(check-expect (palindrome? "never odd or even") true)
+(check-expect (palindrome? "abca") false)
+(check-expect (palindrome? "") true)</pre>
+  <div class="part"><b>(a)</b> (1 point) Write the <b>contract</b> for <code>palindrome?</code>.</div>
+  <div class="space s1"></div>
+  <div class="part"><b>(b)</b> (7 points) <b>Write the function</b> <code>palindrome?</code>. For full marks, use <b>accumulative recursion</b>: a non-recursive wrapper plus a <i>single</i> recursive helper that builds the <i>reversed</i> list of characters in an accumulator; the wrapper then compares. <b>Do not use</b> <code>reverse</code>. You may use <code>filter</code>. A solution that does not follow this approach receives at most 4/7. No other design recipe components are required.</div>
+  <div class="space s6"></div>
+</section>
+
+<!-- ============ Q8 TWO LISTS ============ -->
+<section class="page">
+  <h2>8. (6 points) Recursion on two lists</h2>
+  <p><code>pairwise-max</code> consumes two lists of numbers, which may have different lengths. It produces a list whose element at each position is the larger of the two elements at that position. Once one list runs out, the remaining elements of the other list are kept.</p>
+<pre>(check-expect (pairwise-max (list 3 9 2) (list 5 1 4 8 6)) (list 5 9 4 8 6))
+(check-expect (pairwise-max (list 1 2) empty) (list 1 2))</pre>
+  <div class="part"><b>(a)</b> (1 point) Write the <b>contract</b> for <code>pairwise-max</code>.</div>
+  <div class="space s1"></div>
+  <div class="part"><b>(b)</b> (5 points) <b>Write the function</b> <code>pairwise-max</code> using lockstep recursion. Its running time must be linear in the total length of the two lists. <b>Do not use</b> <code>length</code>, <code>append</code>, <code>reverse</code> or any abstract list function. No other design recipe components are required.</div>
+  <div class="space s6"></div>
+</section>
+
+<!-- ============ Q9 SORT + PRODUCING FUNCTIONS ============ -->
+<section class="page">
+  <h2>9. (7 points) Sorting and producing functions</h2>
+<pre>;; A Count is a (list Sym Nat)          ; a word and how often it occurs
+(define counts (list (list 'kiwi 2) (list 'fig 5) (list 'date 2)
+                     (list 'apple 5) (list 'lime 1)))
+
+;; Symbols cannot be compared with string&lt;?, so assume this helper is provided:
+;; sym&lt;?: Sym Sym -&gt; Bool     ; true if the first symbol is alphabetically first</pre>
+  <div class="part"><b>(a)</b> (3 points) <b>Write the function</b> <code>by-count: (listof Count) -&gt; (listof Count)</code>. It orders the counts from highest to lowest. Equal counts appear in alphabetical order of word. Use the <b>stable two-pass</b> method from L18: two calls to the built-in <code>sort</code>, where each comparator looks at only <i>one</i> field of a Count. <b>No explicit recursion.</b>
+<pre>(check-expect (by-count counts)
+              (list (list 'apple 5) (list 'fig 5) (list 'date 2)
+                    (list 'kiwi 2) (list 'lime 1)))</pre></div>
+  <div class="space s3"></div>
+  <div class="part"><b>(b)</b> (4 points) <b>Write the function</b> <code>make-lookup</code>. It consumes an association list of type <code>(listof (list Sym Num))</code> with unique keys and produces a <i>function</i>. That function consumes a key and produces the value associated with it, or <code>false</code> if the key is not in the list. <b>No explicit recursion.</b>
+<pre>(define lookup-count (make-lookup counts))
+(check-expect (lookup-count 'date) 2)
+(check-expect (lookup-count 'pear) false)</pre></div>
+  <div class="space s4"></div>
+</section>
+
+<!-- ============ BUBBLE SHEET ============ -->
+<section class="page">
+  <h2>Bubble sheet: Question 1</h2>
+  <p>Fill in one circle per question.</p>
+  <div class="two">
+  <table class="bubble">
+    <tr><td class="n">1</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">2</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">3</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">4</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">5</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">6</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">7</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">8</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">9</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">10</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">11</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">12</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+  </table>
+  <table class="bubble">
+    <tr><td class="n">13</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">14</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">15</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">16</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">17</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">18</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">19</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">20</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">21</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">22</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+    <tr><td class="n">23</td><td><span class="circle">A</span> <span class="circle">B</span> <span class="circle">C</span> <span class="circle">D</span> <span class="circle">E</span></td></tr>
+  </table>
+  </div>
+  <p class="foot" style="margin-top:40px">End of predicted final. Mark it with the separate solutions file.</p>
+</section>
+
+<!-- ANSWERS-AUTOSAVE START: paper-style pages, a clickable bubble sheet and typeable answer boxes that save in this browser. Delete from here to ANSWERS-AUTOSAVE END to remove. -->
+<style>
+  @media screen {
+    html { background: #d9dade; }
+    body { max-width: none; margin: 0; padding: 28px 0 110px; background: transparent; }
+    section.page { box-sizing: border-box; width: 8.5in; min-height: 11in; margin: 0 auto 28px;
+                   padding: 0.7in 0.75in 0.8in; background: #fff;
+                   box-shadow: 0 1px 3px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.08); }
+  }
+  .bubble .circle { cursor: pointer; user-select: none; -webkit-user-select: none; }
+  .bubble .circle:hover { background: #e6e6e6; }
+  .bubble .circle.picked { background: #111; color: #fff; border-color: #111; }
+  textarea.ans, textarea.ans-step {
+    box-sizing: border-box; margin: 0; outline: none; resize: none; overflow: hidden; background: transparent;
+    color: #1b3a8c; font-style: normal; font-family: Menlo, "DejaVu Sans Mono", Consolas, monospace;
+    font-size: 9.6pt; line-height: 1.35; tab-size: 2; }
+  textarea.ans { display: block; width: 100%; height: 100%; padding: 6px 8px; border: 0; }
+  .space:focus-within { border-style: solid; border-color: #1b3a8c; }
+  textarea.ans-step { display: inline-block; vertical-align: top; width: calc(100% - 64px); padding: 1px 4px;
+                      border: 0; border-bottom: 1px dotted #999; }
+  textarea.ans-step:focus { border-bottom: 1px solid #1b3a8c; }
+  #ans-bar { position: fixed; right: 16px; bottom: 16px; z-index: 9999; display: flex; flex-wrap: wrap; gap: 8px;
+             align-items: center; max-width: calc(100vw - 32px); box-sizing: border-box; background: #fff; color: #111;
+             border: 1px solid #333; border-radius: 8px; padding: 8px 10px;
+             font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+             box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  #ans-bar button, #ans-copy button { font: inherit; color: #111; padding: 3px 8px; border: 1px solid #333;
+                                      border-radius: 5px; background: #f4f4f4; cursor: pointer; }
+  #ans-bar button:hover, #ans-copy button:hover { background: #e6e6e6; }
+  #ans-bar .ans-msg { color: #1f6f1f; }
+  #ans-copy { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.35); display: flex;
+              align-items: center; justify-content: center; font: 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; }
+  #ans-copy > div { background: #fff; color: #111; border-radius: 8px; padding: 14px; width: min(640px, calc(100vw - 32px)); }
+  #ans-copy textarea { box-sizing: border-box; width: 100%; height: 50vh; font: 9.6pt/1.35 Menlo, monospace; margin: 8px 0; }
+  @media print {
+    #ans-bar, #ans-copy { display: none; }
+    .bubble .circle.picked { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+<script>
+(function () {
+  var path = location.pathname;
+  var MC_KEY = 'cs135-mc:' + path;
+  var TYPED_KEY = 'cs135-typed:' + path;
+  var bits = decodeURIComponent(path).split('/');
+  var label = bits.length > 1 ? bits[bits.length - 2] : 'exam';
+
+  function load(key) {
+    try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function store(key, obj) {
+    try { localStorage.setItem(key, JSON.stringify(obj)); return true; } catch (e) { return false; }
+  }
+  var mc = load(MC_KEY);
+  var typed = load(TYPED_KEY);
+
+  /* ---------- split any section longer than one printed page, as Chrome does when printing ---------- */
+  function paginate() {
+    var probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;height:9.5in';
+    document.body.appendChild(probe);
+    var limit = probe.getBoundingClientRect().height;   /* 11in page minus 0.7in + 0.8in margins */
+    probe.remove();
+    if (!limit || !window.matchMedia('screen').matches) { return; }
+    document.querySelectorAll('section.page').forEach(function (sec) {
+      for (var guard = 0; guard < 20; guard++) {
+        var top = sec.getBoundingClientRect().top + parseFloat(getComputedStyle(sec).paddingTop);
+        var kids = Array.prototype.slice.call(sec.children);
+        var cut = -1;
+        for (var i = 1; i < kids.length; i++) {
+          if (kids[i].getBoundingClientRect().bottom - top > limit + 10) { cut = i; break; }   /* screen and print round differently by a few px */
+        }
+        if (cut < 0) { return; }
+        var next = document.createElement('section');
+        next.className = sec.className;
+        sec.parentNode.insertBefore(next, sec.nextSibling);
+        kids.slice(cut).forEach(function (k) { next.appendChild(k); });
+        if (next.firstElementChild) { next.firstElementChild.style.marginTop = '0'; }
+        sec = next;
+      }
+    });
+  }
+  paginate();
+
+  /* ---------- status bar ---------- */
+  var bar = document.createElement('div');
+  bar.id = 'ans-bar';
+  bar.innerHTML = '<span class="ans-count"></span>' +
+    '<button type="button" data-act="sheet">Bubble sheet</button>' +
+    '<button type="button" data-act="copy">Copy answers</button>' +
+    '<button type="button" data-act="clear">Clear</button>' +
+    '<span class="ans-msg" aria-live="polite"></span>';
+  document.body.appendChild(bar);
+  var countEl = bar.querySelector('.ans-count');
+  var msgEl = bar.querySelector('.ans-msg');
+  function flash(text) {
+    msgEl.textContent = text;
+    clearTimeout(flash.t);
+    flash.t = setTimeout(function () { msgEl.textContent = ''; }, 2000);
+  }
+
+  /* ---------- bubble sheet ---------- */
+  var rows = [];
+  document.querySelectorAll('table.bubble td.n').forEach(function (td) {
+    var circles = td.parentNode.querySelectorAll('.circle');
+    if (circles.length) rows.push({ q: td.textContent.trim(), circles: circles });
+  });
+  rows.forEach(function (r) {
+    r.circles.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var letter = c.textContent.trim();
+        if (mc[r.q] === letter) { delete mc[r.q]; } else { mc[r.q] = letter; }
+        flash(store(MC_KEY, mc) ? 'Saved' : 'Could not save in this browser');
+        render();
+      });
+    });
+  });
+
+  /* ---------- typed answers ---------- */
+  var boxes = [];
+  var used = {};
+  function addBox(host, name, isStep) {
+    var key = name;
+    for (var n = 2; used[key]; n++) { key = name + ' #' + n; }
+    used[key] = true;
+    var ta = document.createElement('textarea');
+    ta.className = isStep ? 'ans-step' : 'ans';
+    ta.rows = 1;
+    ta.spellcheck = false;
+    ta.setAttribute('autocomplete', 'off');
+    ta.setAttribute('autocorrect', 'off');
+    ta.setAttribute('autocapitalize', 'off');
+    ta.setAttribute('aria-label', 'Answer ' + key);
+    ta.value = typed[key] || '';
+    var box = { key: key, ta: ta, host: host, isStep: isStep, baseH: isStep ? 0 : host.clientHeight };
+    host.appendChild(ta);
+    ta.addEventListener('input', function () { grow(box); scheduleSave(); });
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab' && !e.shiftKey && !e.altKey && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault();
+        if (!document.execCommand('insertText', false, '  ')) {
+          ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end');
+          ta.dispatchEvent(new Event('input'));
+        }
+      }
+    });
+    boxes.push(box);
+  }
+  function grow(box) {
+    var ta = box.ta;
+    ta.style.height = 'auto';
+    var h = ta.scrollHeight + (ta.offsetHeight - ta.clientHeight);
+    if (box.isStep) { ta.style.height = h + 'px'; return; }
+    var target = Math.max(box.baseH, h);
+    ta.style.height = target + 'px';
+    box.host.style.height = target + 'px';
+  }
+
+  var q = '', part = '';
+  document.querySelectorAll('h2, .part, .space, .steps > div').forEach(function (el) {
+    if (el.tagName === 'H2') {
+      var m = el.textContent.trim().match(/^(\d+)\./);
+      q = m ? 'Q' + m[1] : '';
+      part = '';
+    } else if (el.classList.contains('part')) {
+      var b = el.querySelector('b');
+      var pm = b ? b.textContent.trim().match(/^\(([a-z]+)\)$/i) : null;
+      if (pm) { part = '(' + pm[1] + ')'; }
+    } else if (el.classList.contains('space')) {
+      addBox(el, (q || 'Answer') + part, false);
+    } else {
+      var span = el.querySelector('span');
+      var step = span ? span.textContent.replace(/\s+/g, ' ').trim() : 'step';
+      addBox(el, (q || 'Answer') + part + ' ' + step, true);
+    }
+  });
+  boxes.forEach(grow);
+  window.addEventListener('load', function () { boxes.forEach(grow); });
+
+  var saveTimer = null;
+  function saveTyped() {
+    saveTimer = null;
+    var obj = {};
+    boxes.forEach(function (b) { if (b.ta.value.trim() !== '') { obj[b.key] = b.ta.value; } });
+    typed = obj;
+    var ok = store(TYPED_KEY, obj);
+    render();
+    return ok;
+  }
+  function scheduleSave() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { flash(saveTyped() ? 'Saved' : 'Could not save in this browser'); }, 400);
+  }
+  window.addEventListener('pagehide', function () { if (saveTimer) { clearTimeout(saveTimer); saveTyped(); } });
+
+  /* ---------- bar actions ---------- */
+  function render() {
+    var nMc = rows.filter(function (r) { return mc[r.q]; }).length;
+    rows.forEach(function (r) {
+      r.circles.forEach(function (c) { c.classList.toggle('picked', mc[r.q] === c.textContent.trim()); });
+    });
+    var nTyped = boxes.filter(function (b) { return b.ta.value.trim() !== ''; }).length;
+    countEl.textContent = 'MC ' + nMc + '/' + rows.length + ' · Written ' + nTyped + '/' + boxes.length;
+  }
+  function summary() {
+    var lines = [label + ' answers', '', 'MC: ' + rows.map(function (r) { return r.q + (mc[r.q] || '-'); }).join(' '), ''];
+    boxes.forEach(function (b) {
+      var v = b.ta.value.replace(/\s+$/, '');
+      if (b.isStep) {
+        lines.push(b.key.replace(/⇒/g, '=>') + ' ' + (v || '(blank)'));
+      } else {
+        lines.push('--- ' + b.key + ' ---', v || '(blank)', '');
+      }
+    });
+    return lines.join('\n');
+  }
+  function showCopyBox(text) {
+    var wrap = document.createElement('div');
+    wrap.id = 'ans-copy';
+    wrap.innerHTML = '<div><b>Copy everything below (Cmd+C or Ctrl+C).</b>' +
+      '<textarea readonly></textarea><button type="button">Close</button></div>';
+    var area = wrap.querySelector('textarea');
+    area.value = text;
+    wrap.querySelector('button').addEventListener('click', function () { wrap.remove(); });
+    document.body.appendChild(wrap);
+    area.focus();
+    area.select();
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+    }
+    return Promise.resolve(false);
+  }
+  bar.addEventListener('click', function (e) {
+    var act = e.target && e.target.getAttribute ? e.target.getAttribute('data-act') : null;
+    if (act === 'sheet' && rows.length) {
+      var sheet = rows[0].circles[0].closest('section') || rows[0].circles[0].closest('table');
+      sheet.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else if (act === 'copy') {
+      if (saveTimer) { clearTimeout(saveTimer); saveTyped(); }
+      var text = summary();
+      copyText(text).then(function (ok) { if (ok) { flash('Copied'); } else { showCopyBox(text); } });
+    } else if (act === 'clear') {
+      if (window.confirm('Clear ALL answers for ' + label + ', both the bubble sheet and everything you typed?')) {
+        mc = {};
+        store(MC_KEY, mc);
+        boxes.forEach(function (b) { b.ta.value = ''; grow(b); });
+        saveTyped();
+        flash('Cleared');
+      }
+    }
+  });
+
+  render();
+})();
+</script>
+<!-- ANSWERS-AUTOSAVE END -->
+<!-- PUBLIC-NAV START -->
+<style>
+  #home-link { position: fixed; left: 14px; top: 12px; z-index: 9998; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+               background: #fff; color: #17171a; border: 1px solid #333; border-radius: 8px; padding: 5px 10px; text-decoration: none;
+               box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  #home-link:hover { background: #f1f1ec; }
+  @media print { #home-link { display: none; } }
+</style>
+<a id="home-link" href="../">&larr; All practice finals</a>
+<!-- PUBLIC-NAV END -->
+</body>
+</html>

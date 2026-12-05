@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Predicted Final V4 Solutions</title>
+<style>
+  @page { size: letter; margin: 0.65in 0.7in 0.7in 0.7in; }
+  html { background:#fff; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10.2pt; line-height: 1.42; color:#161616; max-width: 7.1in; margin: 0 auto; background:#fff; }
+  h1 { font-size: 19pt; margin: 0 0 2px; }
+  h2 { font-size: 13.5pt; margin: 22px 0 6px; border-bottom: 2px solid #222; padding-bottom: 2px; break-after: avoid; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; break-after: avoid; page-break-after: avoid; }
+  p { margin: 5px 0; }
+  code, pre { font-family: Menlo, Consolas, monospace; font-size: 8.9pt; }
+  pre { background:#f5f5f2; border:1px solid #e2e2dc; border-radius:4px; padding:7px 9px; margin:5px 0 8px; white-space: pre; line-height:1.3; break-inside: avoid; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.4pt; break-inside: auto; }
+  th, td { border: 1px solid #c9c9c2; padding: 2px 6px; text-align: left; vertical-align: top; }
+  th { background: #efefea; }
+  td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .sub { color:#555; }
+  .box { border-left: 4px solid #2f6f4f; background:#f1f6f2; padding: 6px 10px; margin: 8px 0; break-inside: avoid; }
+  .warn { border-left: 4px solid #a3561a; background:#fbf3ec; padding: 6px 10px; margin: 8px 0; break-inside: avoid; }
+  .key { display:grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 6px 0 10px; }
+  .key div { border:1px solid #c9c9c2; border-radius:4px; text-align:center; padding:3px 0; font-weight:600; }
+  .key div span { color:#666; font-weight:400; margin-right:4px; }
+  .mark { font-size: 9.2pt; color:#333; margin: 2px 0 8px 0; }
+  .mark li { margin: 1px 0; }
+  ul { margin: 4px 0 6px; padding-left: 20px; }
+  .pb { page-break-before: always; break-before: page; }
+  table.mck td:first-child { white-space: nowrap; width: 34px; font-weight:600; }
+  table.mck td { padding: 2px 6px; line-height: 1.32; }
+  .pos { color:#2f6f4f; } .neg { color:#a3561a; }
+</style>
+</head>
+<body>
+
+<h1>CS 135 F26 Predicted Final, Version 4: solutions</h1>
+<p class="sub">Version 4 of 9 &middot; write on Thu Dec 3. Answer key, marking scheme and topic map. Do not read this before you write the exam.</p>
+
+<div class="box"><b>Where the model lives.</b> The evidence, the weighting model and the mistakes most worth drilling are in the Version 1 solutions: <a href="../V1-Nov27/solutions.html">V1-Nov27/solutions.html</a> (PDF: <a href="../V1-Nov27/V1-Solutions-Nov27.pdf">V1-Solutions-Nov27.pdf</a>). This paper follows the same blueprint: the same slots, the same marks, and every topic within &plusmn;1.5 marks of the model. Every question is new.</div>
+
+<h2>1. Topic map</h2>
+<table>
+<tr><th>Topic</th><th class="n">Model</th><th class="n">This version</th><th>Where</th></tr>
+<tr><td>Values, functions, <code>cond</code>, stepping (L01&ndash;03)</td><td class="n">6.0</td><td class="n">7</td><td>MC1, MC2, Q2c, Q9b (the test)</td></tr>
+<tr><td>Recursion on Nat (L04)</td><td class="n">2.6</td><td class="n">2</td><td>MC17, MC23</td></tr>
+<tr><td>Lists, data definitions (L05)</td><td class="n">3.7</td><td class="n">3</td><td>MC3, Q8a</td></tr>
+<tr><td>Recursion on / producing lists (L06&ndash;07)</td><td class="n">6.1</td><td class="n">6</td><td>Q7b, Q8b</td></tr>
+<tr><td>Efficiency (L08)</td><td class="n">3.2</td><td class="n">3</td><td>MC4, MC23</td></tr>
+<tr><td>Multiple arguments, lockstep (L09)</td><td class="n">2.8</td><td class="n">4</td><td>MC5, Q8b</td></tr>
+<tr><td>Accumulative recursion (L10)</td><td class="n">2.2</td><td class="n">2</td><td>Q7b</td></tr>
+<tr><td>Lists of lists (L11)</td><td class="n">2.4</td><td class="n">2</td><td>Q7b, Q9a</td></tr>
+<tr><td>Strings, chars, dictionaries (L12)</td><td class="n">3.0</td><td class="n">4</td><td>MC6, Q7</td></tr>
+<tr><th>Pre-midterm subtotal</th><th class="n">32</th><th class="n">33</th><th>31.4% of the paper</th></tr>
+<tr><td>Binary trees &amp; BSTs (L13, L16.3)</td><td class="n">8.4</td><td class="n">9</td><td>MC7, Q3</td></tr>
+<tr><td>General &amp; mutual recursion, mergesort (L14)</td><td class="n">5.9</td><td class="n">5</td><td>MC17, MC18, Q4c</td></tr>
+<tr><td>General trees, AExp, (listof Any) (L15, L18.0)</td><td class="n">10.8</td><td class="n">10</td><td>MC8, Q4</td></tr>
+<tr><td><code>local</code> &amp; &alpha;-conversion (L16)</td><td class="n">5.3</td><td class="n">5</td><td>MC9, Q2a, Q5c</td></tr>
+<tr><td><code>lambda</code>, producing &amp; consuming functions (L17)</td><td class="n">12.6</td><td class="n">14</td><td>MC10&ndash;12, Q2a/b, Q5, Q9b</td></tr>
+<tr><td>Stable sorting, <code>sort</code> (L18.1)</td><td class="n">4.5</td><td class="n">4</td><td>MC15, Q9a</td></tr>
+<tr><td>Abstract list functions (L19)</td><td class="n">10.0</td><td class="n">10</td><td>MC13, MC14, Q5, Q6b, Q9b</td></tr>
+<tr><td>Directed graphs, backtracking (L20)</td><td class="n">7.8</td><td class="n">7</td><td>MC16, Q6</td></tr>
+<tr><td>Randomness (L21)</td><td class="n">3.6</td><td class="n">4</td><td>MC19, MC20</td></tr>
+<tr><td>History (L22, maybe L23)</td><td class="n">4.0</td><td class="n">4</td><td>MC21, MC22</td></tr>
+<tr><th>Post-midterm subtotal</th><th class="n">73</th><th class="n">72</th><th>68.6% of the paper</th></tr>
+</table>
+
+<h2>2. Multiple-choice key</h2>
+<div class="key">
+<div><span>1</span>C</div><div><span>2</span>B</div><div><span>3</span>E</div><div><span>4</span>C</div><div><span>5</span>B</div><div><span>6</span>D</div><div><span>7</span>B</div><div><span>8</span>E</div>
+<div><span>9</span>A</div><div><span>10</span>D</div><div><span>11</span>A</div><div><span>12</span>D</div><div><span>13</span>C</div><div><span>14</span>E</div><div><span>15</span>A</div><div><span>16</span>D</div>
+<div><span>17</span>B</div><div><span>18</span>C</div><div><span>19</span>E</div><div><span>20</span>A</div><div><span>21</span>B</div><div><span>22</span>E</div><div><span>23</span>A</div><div></div>
+</div>
+<p class="sub">Letter counts: A 5, B 5, C 4, D 4, E 5.</p>
+<table class="mck" style="break-before: page; page-break-before: always">
+<tr><th>#</th><th>Why</th></tr>
+<tr><td>1 C</td><td>Five steps: <code>(* (+ 4 3) (- a 1))</code> &rArr; <code>(* 7 (- a 1))</code> &rArr; <code>(* 7 (- 4 1))</code> &rArr; <code>(* 7 3)</code> &rArr; <code>21</code>. Each constant is replaced in its own step, leftmost first, and <code>(+ 4 3)</code> is simplified before the second <code>a</code> is touched (L02, constants). Replacing both <code>a</code>s at once gives 4.</td></tr>
+<tr><td>2 B</td><td>When every question is false and there is no <code>else</code>, nothing is left to choose, which is an error: &ldquo;cond: all question results were false&rdquo; (L03). In C the first question is true, so <code>(/ 1 0)</code> is never evaluated. In D the answer of a false question is never evaluated.</td></tr>
+<tr><td>3 E</td><td><code>(rest (list (list 1) 2 (list 3)))</code> is <code>(list 2 (list 3))</code>, whose <code>first</code> is the number 2. A is <code>empty</code>, B is <code>(list empty)</code>, C is <code>(list 1 2)</code> and D is <code>(list 'b)</code>: all lists (L05, L10 lists in lists).</td></tr>
+<tr><td>4 C</td><td>When the question is true, <code>smallest</code> is applied to <code>(rest lst)</code> twice, once in the question and again in the answer. This is the L08 <code>largest</code> blow-up. On a descending list the question is true at every level, so there are 2<sup><i>n</i></sup>&minus;1 applications. On an ascending list it is false every time, so it is linear (L08, L16).</td></tr>
+<tr><td>5 B</td><td><code>(index 3 '(p q r))</code> &rArr; &hellip; &rArr; <code>(index 0 empty)</code>. The <code>empty?</code> question comes first, so it produces <code>empty</code> (L09). With the two questions in the other order it would apply <code>first</code> to <code>empty</code> (option C).</td></tr>
+<tr><td>6 D</td><td><code>add</code> deletes the old <code>"ink"</code> pair and conses the new pair on the front, so an updated key moves to the front (L12, option #2 for add).</td></tr>
+<tr><td>7 B</td><td>A complete BST with 1023 = 2<sup>10</sup>&minus;1 nodes has 10 levels, so a search examines at most 10 nodes. Adding 1, 2, &hellip; in increasing order makes every new label a right child, so the tree behaves like a sorted list and search is linear: 1023 nodes (L13, &ldquo;BSTs in practice&rdquo;).</td></tr>
+<tr><td>8 E</td><td><code>(list '* 2 3 (list '+ 1 1))</code> is 12, and <code>(list '* 4)</code> is 4 &middot; 1 = 4, so 1 + 12 + 4 = 17 (L15). An operator with one argument is a valid AExp.</td></tr>
+<tr><td>9 A</td><td>L16: &ldquo;Helper functions defined locally can&rsquo;t be tested with check-expect. As a result, we recommend developing helper functions outside the main function&hellip;&rdquo; Fresh names like <code>helper_0</code> appear only while the stepper evaluates an application, so a test cannot use them (option C). A <code>check-expect</code> inside a <code>local</code> is rejected: &ldquo;found a test that is not at the top level&rdquo;.</td></tr>
+<tr><td>10 D</td><td>&beta;-reduction substitutes the argument for the lambda&rsquo;s <i>own</i> parameter <code>x</code> (L17), and the smallest enclosing scope wins (L04 scope rule). So the body becomes <code>(+ 5 1)</code>, which is 6. The global <code>x</code> is never used. A parameter may share a name with a global constant; that is not a redefinition.</td></tr>
+<tr><td>11 A</td><td><code>(pick 'square)</code> is <code>sqr</code>, so 9. <code>'triple</code> matches no question, so the <code>else</code> clause produces the identity function, and 4 stays 4. 9 + 4 = 13 (L17, L18 functions as values).</td></tr>
+<tr><td>12 D</td><td>L19: <code>foldr: (X Y -&gt; Y) Y (listof X) -&gt; Y</code>. The function gets the element first and the result so far second, and the base comes before the list. A is <code>map</code>&rsquo;s contract.</td></tr>
+<tr><td>13 C</td><td><code>foldr</code> combines from the right: x=0, rsf=0 gives 0; x=3 gives 1; x=2 gives 2; x=1 (1 &gt; 2 is false) gives 2. <code>foldl</code> would go left to right and give 3, which is also the number of positive elements (L19).</td></tr>
+<tr><td>14 E</td><td><code>(build-list 0 f)</code> is <code>empty</code> and never applies <code>f</code>, so there is no division by zero. <code>(build-list 2 add1)</code> is <code>(list 1 2)</code> (L19: <code>f</code> is applied to 0 &hellip; n&minus;1).</td></tr>
+<tr><td>15 A</td><td>Swapping the arguments of <code>string&lt;?</code> sorts in descending order. By code point, &ldquo;pear&rdquo; &gt; &ldquo;fig&rdquo; &gt; &ldquo;apple&rdquo; &gt; &ldquo;Fig&rdquo;, because uppercase F (70) comes before every lowercase letter (L12, L18).</td></tr>
+<tr><td>16 D</td><td><code>find-path</code> tries Q first. Q has no out-neighbours, so that branch produces <code>empty</code> and is undone. Then R &rarr; T succeeds. Q is not on the path, and S is never tried (L20).</td></tr>
+<tr><td>17 B</td><td><code>low</code> starts at 5 and only grows, so <code>(= low 3)</code> is never true. With <code>=</code>, <code>(count-up 1 3)</code> is <code>(list 1 2)</code>, because <code>high</code> is no longer included. L14: &ldquo;We can test termination with &gt; or &gt;= depending on the problem.&rdquo;</td></tr>
+<tr><td>18 C</td><td>L14: &ldquo;The number of steps slightly more than doubles as the size of the list doubles. We can guess that a list of 32 elements might take around 5000 steps.&rdquo; That is the O(<i>n</i> log <i>n</i>) pattern.</td></tr>
+<tr><td>19 E</td><td><code>(random 3)</code> produces 0, 1 or 2, each with probability 1/3. The <code>else</code> clause (West) would need a value of 3 or more, which never happens (L21: <code>(random n)</code> is 0 &hellip; n&minus;1).</td></tr>
+<tr><td>20 A</td><td>L21: there is &ldquo;no way to seed the random number generator in Intermediate Student with Lambda&rdquo;, and random &ldquo;makes testing harder, because we can&rsquo;t repeat a sequence of random numbers without saving them somehow.&rdquo;</td></tr>
+<tr><td>21 B</td><td>L22: by 1931 G&ouml;del proved incompleteness, and that such a system cannot prove its own consistency. Decidability was settled by Church and Turing in 1936. The lambda calculus is Church&rsquo;s (with Kleene).</td></tr>
+<tr><td>22 E</td><td>L22: WATFOR (1965) and WATFIV were FORTRAN IV compilers. They fit in core memory, so they were fast, and their error diagnostics were accurate and complete, which made them ideal for teaching.</td></tr>
+<tr><td>23 A</td><td>There is one recursive application per level with or without the <code>local</code>, so <code>fact</code> is linear in <i>n</i>. <code>local</code> helps when it replaces <i>repeated</i> recursive applications, as in L16&rsquo;s <code>largest</code>; that is not the case here.</td></tr>
+</table>
+
+<h2>3. Written solutions and marking</h2>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q2 Stepping (7)</h3>
+<p><b>(a)</b> Applying a defined function takes two steps in ISL+&lambda;: name &rarr; lambda, then &beta;-reduction (L17). &beta;-reduction replaces <code>x</code> <i>everywhere</i> in the body, including inside the local helper. That is how <code>h</code> &ldquo;captures&rdquo; <code>x</code>. Then &alpha;-conversion is one step (L16).</p>
+<pre>[1st] ((lambda (x) (local [(define (h y) (* x y))] (h (+ x 1)))) 4)
+[2nd] (local [(define (h y) (* 4 y))] (h (+ 4 1)))
+[3rd] (define (h_0 y) (* 4 y))          ; the stepper shows (define h_0 (lambda (y) (* 4 y)))
+      (h_0 (+ 4 1))
+      ... (h_0 5)  then  ((lambda (y) (* 4 y)) 5)  then  (* 4 5)
+[final] 20</pre></div>
+<ul class="mark"><li>1 mark for each of the three steps; the third mark includes the final value.</li><li>Common slips: keeping <code>x</code> inside <code>h</code> after step 2, which breaks the capture; renaming <code>y</code> (parameters are not renamed, only local names); going from <code>(g 4)</code> straight to the <code>local</code>, which is the one-step rule without lambda.</li></ul>
+<p><b>(b)</b></p>
+<pre>[1st] ((lambda (x) (lambda (y) (+ (* x x) y))) 3)      ; the argument is simplified first
+[2nd] (lambda (y) (+ (* 3 3) y))                       ; beta-reduction
+[final] (lambda (y) (+ (* 3 3) y))                     ; a lambda is a value: stop here</pre>
+<ul class="mark"><li>0.5 for the first step, 1 for the second, 0.5 for the final value.</li><li>The final value is a <i>function</i>. Its body is not simplified until the function is applied (L17: &ldquo;A lambda expression is already in simplest form&rdquo;). Writing <code>(lambda (y) (+ 9 y))</code> loses the final 0.5; writing a number loses it too.</li></ul>
+<p><b>(c)</b></p>
+<pre>[1st] (and (not (even? 7)) (not (&gt; n 10)) (&lt; (remainder n 4) 2))
+[2nd] (and (not false) (not (&gt; n 10)) (&lt; (remainder n 4) 2))
+      ... (and true (not (&gt; n 10)) ...) ... (and true true (&lt; (remainder 7 4) 2))
+      ... (and true true (&lt; 3 2))  then  (and true true false)
+[final] false</pre>
+<ul class="mark"><li>Only the leftmost <code>n</code> is replaced in step 1; <code>(not false)</code> &rArr; <code>true</code> is its own step.</li><li>1 mark for the two steps, 1 for <code>false</code>. Every argument must be evaluated here, because no <code>false</code> appears until the last one.</li></ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q3 Binary search trees (7)</h3>
+<p><b>(a)</b> <code>;; bst-min: BST -&gt; (anyof Nat false)</code></p>
+<pre>(define (bst-min t)                                              ; (b)
+  (cond [(empty? t) false]
+        [(empty? (get-left t)) (get-label t)]
+        [else (bst-min (get-left t))]))
+
+;; bst-remove-min: BST -&gt; BST                                       (c)
+;; Requires: t is not empty
+(define (bst-remove-min t)
+  (cond [(empty? (get-left t)) (get-right t)]
+        [else (mk-node (get-label t)
+                       (bst-remove-min (get-left t))
+                       (get-right t))]))</pre></div>
+<ul class="mark">
+<li>(b): 0.5 for empty &rarr; <code>false</code>; 1.5 for stopping when the <i>left subtree</i> is empty and producing that label; 1 for recurring on the left only. Searching both subtrees and taking <code>min</code> caps (b) at 1/3. A version that only tests <code>(empty? t)</code> and always recurs left produces <code>false</code> for every tree: it has to look one step ahead.</li>
+<li>(c): 1.5 for the base case, which produces the <b>right subtree</b> of the smallest node. Producing <code>empty</code> there loses 12 and 10 in <code>t3</code>. Then 1.5 for rebuilding the path with <code>mk-node</code>, keeping the label and the right subtree.</li>
+</ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q4 General trees (10)</h3>
+<pre>(define (nt-count-positive nt)                    ; (a) NTree template from L15
+  (cond [(number? nt) (cond [(&gt; nt 0) 1] [else 0])]
+        [(empty? (rest nt)) (nt-count-positive (first nt))]
+        [else (+ (nt-count-positive (first nt)) (nt-count-positive (rest nt)))]))
+
+(define (nt-count-positive nt)                    ; (a) alternative with ALFs
+  (cond [(number? nt) (cond [(&gt; nt 0) 1] [else 0])]
+        [else (foldr + 0 (map nt-count-positive nt))]))</pre></div>
+<ul class="mark"><li>(a): 1.5 for the number case (0 is not positive); 2.5 for recurring over the subtrees and adding. Both versions earn full marks.</li></ul>
+<p><b>(b)</b> (i) <b>21</b>: (+ (* 2 2) (* 3 5) 2) = 4 + 15 + 2. (ii) <b>An error.</b> <code>eval</code> reaches <code>(eval 'x)</code>; <code>'x</code> is not a number, so <code>eval</code> applies <code>(first 'x)</code>, and <code>first</code> of a symbol is an error (&ldquo;first: expected argument of type &lt;non-empty list&gt;; given: 'x&rdquo;). That is why variables must be substituted before evaluating. (1 mark each.)</p>
+<pre>;; aexp-subst: Sym Num VExp -&gt; VExp                                        (c)
+(define (aexp-subst var val exp)
+  (cond [(number? exp) exp]
+        [(symbol? exp) (cond [(symbol=? exp var) val]
+                             [else exp])]
+        [else (cons (first exp) (subst-list var val (rest exp)))]))
+;; subst-list: Sym Num (listof VExp) -&gt; (listof VExp)
+(define (subst-list var val loe)
+  (cond [(empty? loe) empty]
+        [else (cons (aexp-subst var val (first loe))
+                    (subst-list var val (rest loe)))]))</pre>
+<ul class="mark"><li>(c): 1 for both contracts; 1 for the number and symbol cases (test <code>number?</code> or <code>symbol?</code> before <code>symbol=?</code>, which errors on a number); 1 for keeping the operator with <code>(cons (first exp) ...)</code>; 1 for the list function. Using ALFs earns 0 for the recursion marks.</li></ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q5 Abstract list functions (8)</h3>
+<pre>(lambda (x rsf) (cond [(pred? x) (cons x rsf)] [else rsf]))       ; (a) the blank
+
+(define (word-lengths los)                                            ; (b)
+  (map (lambda (w) (length (string-&gt;list w)))
+       (filter (lambda (w) (not (string=? w ""))) los)))
+
+(define (count-above-average lon)                                     ; (c)
+  (local [(define avg (/ (foldr + 0 lon) (length lon)))]
+    (length (filter (lambda (x) (&gt; x avg)) lon))))</pre></div>
+<ul class="mark">
+<li>(a): 1 for a two-parameter lambda (element first, result so far second); 1 for consing only when <code>pred?</code> holds. Using <code>filter</code> inside the blank earns 0.</li>
+<li>(b): 1 for removing empty strings (or the zeros after mapping); 1 for <code>map</code> with a lambda; 1 for <code>(length (string-&gt;list w))</code>. <code>string-length</code> is not allowed (&minus;1).</li>
+<li>(c): 1 for the average; 1 for a strict <code>&gt;</code> test in <code>filter</code>; 1 for <code>length</code>. Writing the average inside the lambda is correct but recomputes it for every element. <code>local</code> computes it once (L16 efficiency).</li>
+</ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q6 Directed graphs with cycles (6)</h3>
+<p><b>(a)</b> <code>'(A D F)</code>. The search tries A&rsquo;s first neighbour B, then B&rsquo;s neighbour C. C&rsquo;s neighbours are <code>'(A E)</code>, and the first skip happens there: <b>A is skipped, with <code>seen</code> = <code>'(C B A)</code></b>. Each node is consed on the front, so the most recent comes first. E is tried, but its only neighbour B is in <code>'(E C B A)</code>, so the whole branch through B fails. Backtracking then tries D. From D, E leads to B and C again, because <code>seen</code> holds only the nodes on the <i>current</i> path. That branch fails too, and F succeeds. Without <code>seen</code>, the DAG version would loop A &rarr; B &rarr; C &rarr; A forever.</p>
+<ul class="mark"><li>1 for the path; 1 for the skipped node A and <code>seen</code> = <code>'(C B A)</code> in that order. Writing <code>'(A B C)</code> for <code>seen</code> earns 0.5.</li></ul>
+<pre>(define (out-degrees g)                                               ; (b)
+  (map (lambda (entry) (list (first entry) (length (second entry)))) g))</pre></div>
+<ul class="mark"><li>(b): 1 for <code>map</code> over the entries; 1 for building a two-element <code>list</code> (not a <code>cons</code> pair); 1 for the node name; 1 for <code>(length (second entry))</code>. The order is preserved automatically.</li></ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q7 Strings and accumulative recursion (8)</h3>
+<p><b>(a)</b> <code>;; longest-run: Str -&gt; Nat</code></p>
+<pre>(define (longest-run str)                                             ; (b)
+  (local [;; prev: char of the current run, cur: its length, best: longest finished run
+          (define (run/acc loc prev cur best)
+            (cond [(empty? loc) (max cur best)]
+                  [(char=? (first loc) prev) (run/acc (rest loc) prev (add1 cur) best)]
+                  [else (run/acc (rest loc) (first loc) 1 (max cur best))]))
+          (define chars (string-&gt;list str))]
+    (cond [(empty? chars) 0]
+          [else (run/acc (rest chars) (first chars) 1 0)])))</pre></div>
+<ul class="mark">
+<li>1 for the wrapper: <code>string-&gt;list</code>, and 0 for the empty string; 1 for the starting accumulators.</li>
+<li>2 for the base case, which must compare the <i>last</i> run with <code>best</code>. Producing just <code>best</code> gives 1 for <code>"abccc"</code>, and this is the most common bug.</li>
+<li>1.5 for extending a run; 1.5 for starting a new run and updating <code>best</code>.</li>
+</ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q8 Recursion on two lists (6)</h3>
+<p><b>(a)</b> <code>;; prefix?: (listof Num) (listof Num) -&gt; Bool</code></p>
+<pre>(define (prefix? lst1 lst2)                                           ; (b)
+  (cond [(empty? lst1) true]
+        [(empty? lst2) false]
+        [else (and (= (first lst1) (first lst2))
+                   (prefix? (rest lst1) (rest lst2)))]))</pre></div>
+<ul class="mark"><li>1.5 for testing <code>(empty? lst1)</code> <b>first</b>, so that <code>(prefix? empty empty)</code> is <code>true</code>; 1 for <code>lst2</code> running out first &rarr; <code>false</code>; 1 for comparing the firsts with <code>=</code>; 1.5 for recurring on both rests (lockstep, L09). <code>and</code> short-circuits, so the recursion stops at the first difference.</li></ul>
+
+<div style="break-inside: avoid; page-break-inside: avoid"><h3>Q9 Sorting and producing functions (7)</h3>
+<pre>(define (leaderboard lop)          ; (a) stable two-pass: secondary key first
+  (sort (sort lop (lambda (p q) (string&lt;? (first p) (first q))))
+        (lambda (p q) (&gt; (+ (second p) (third p)) (+ (second q) (third q))))))
+
+(define (leaderboard lop)          ; (a) equally good: one comparator
+  (sort lop (lambda (p q)
+              (local [(define tp (+ (second p) (third p)))
+                      (define tq (+ (second q) (third q)))]
+                (or (&gt; tp tq) (and (= tp tq) (string&lt;? (first p) (first q))))))))
+
+(define (make-counter pred?)                                          ; (b)
+  (lambda (lst) (length (filter pred? lst))))
+(check-expect ((make-counter (lambda (s) (string&lt;? s "m"))) (list "apple" "zoo" "kiwi")) 2)</pre></div>
+<ul class="mark">
+<li>(a): 1 for computing points; 1 for highest first (<code>&gt;</code>); 1 for breaking ties by name. <code>sort</code> takes the list first.</li>
+<li>(b): 1 for producing a <code>lambda</code>; 1 for <code>filter</code> with <code>pred?</code>; 1 for counting. The last mark is for a correct test: it needs <i>two</i> applications, <code>((make-counter p) lst)</code>, and the right expected value. Producing a number instead of a function caps (b) at 1/4.</li>
+</ul>
+
+<div class="box">All solution code and every computable MC answer is in <code>solutions.rkt</code> (101 tests, all passing in Racket 9.3, Intermediate Student with lambda). MC10 and the <code>check-expect</code>-inside-<code>local</code> case in MC9 cannot be compiled inside that file; they were checked separately, and the DrRacket messages are quoted above.</div>
+
+<div class="warn"><b>What this version stresses.</b>
+<ul>
+<li><b>&beta;-reduction reaches everywhere, and a lambda is a value.</b> In Q2a the argument is substituted inside the local helper before &alpha;-conversion. In Q2b you stop at a lambda and leave <code>(* 3 3)</code> alone.</li>
+<li><b>Base cases that look one step ahead.</b> <code>bst-min</code> stops when the <i>left</i> subtree is empty, <code>bst-remove-min</code> keeps the right subtree, and <code>longest-run</code> must close the last run in its base case.</li>
+<li><b><code>seen</code> holds only the current path, most recent first</b> (Q6a). Nodes on a failed branch can be explored again.</li>
+<li><b>Order of evaluation decides the answer.</b> See foldr vs foldl when the combiner depends on the result so far (MC13), <code>index</code>&rsquo;s base-case order (MC5), and why <code>local</code> helps <code>largest</code> but not <code>fact</code> (MC4, MC23).</li>
+</ul></div>
+
+<!-- PUBLIC-NAV START -->
+<style>
+  #home-link { position: fixed; left: 14px; top: 12px; z-index: 9998; font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+               background: #fff; color: #17171a; border: 1px solid #333; border-radius: 8px; padding: 5px 10px; text-decoration: none;
+               box-shadow: 0 2px 10px rgba(0,0,0,.15); }
+  #home-link:hover { background: #f1f1ec; }
+  @media print { #home-link { display: none; } }
+</style>
+<a id="home-link" href="../">&larr; All practice finals</a>
+<!-- PUBLIC-NAV END -->
+</body>
+</html>
